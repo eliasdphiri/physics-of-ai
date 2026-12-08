@@ -793,7 +793,7 @@ In the diabetes example, extract the weights from the trained model. Which medic
 ### Exercise 2.4: Custom Activation
 Implement a custom activation function:
 
-**f(z) = z/√(1 + z²)**  (Softplus variant)
+**f(z) = z/√(1 + z²)**  (an S-shaped curve, similar to Tanh)
 
 Use it in the AND gate experiment. Does it work?
 

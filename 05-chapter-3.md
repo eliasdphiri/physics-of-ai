@@ -15,7 +15,7 @@
 
 In Chapter 1, we rolled a ball down a simple U-shaped valley. That was easy physics; you could solve it with high school calculus. One parameter, one dimension, one valley.
 
-But a modern Neural Network, like the one powering GPT-4 doesn't have just one parameter (x). It has **175 billion parameters**. Imagine a landscape not with North and East, but with 175 billion cardinal directions.
+But a modern Neural Network, like GPT-3, doesn't have just one parameter (x). It has **175 billion parameters**. Imagine a landscape not with North and East, but with 175 billion cardinal directions.
 
 This is **High-Dimensional Space**, and it's profoundly different from our intuition.
 
@@ -398,7 +398,7 @@ In a neural network with layers L₁, L₂, ..., Lₙ:
 
 ## Lab 3.3: Dissecting the Computational Graph
 
-PyTorch builds a **Computational Graph** dynamically as you perform operations. Let's inspect it.
+PyTorch builds a **Computational Graph** dynamically as you perform operations. Let's inspect it. This lab draws the graph with the `networkx` package, which is included in `requirements.txt` (or install it with `pip install networkx`).
 
 ```python
 """
