@@ -391,7 +391,7 @@ plt.show()
 **Analysis:**
 - The neuron successfully learns AND logic
 - The decision boundary is a straight line separating $(1, 1)$ from the rest
-- Loss decreases exponentially, reaching near-zero
+- The loss keeps falling, to about 0.017 after 1,000 epochs. It approaches zero more and more slowly without ever reaching it
 
 ---
 
@@ -549,6 +549,8 @@ import torch.nn as nn
 import torch.optim as optim
 import matplotlib.pyplot as plt
 
+torch.manual_seed(0)  # Same starting weights on every run
+
 # XOR data
 X = torch.tensor([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])
 Y = torch.tensor([[0.0], [1.0], [1.0], [0.0]])
@@ -617,9 +619,10 @@ ax1.grid(True, alpha=0.3)
 plt.colorbar(contour, ax=ax1, label='Output Probability')
 
 # Plot 2: Loss comparison
-ax2.plot(losses_single[:2000], linewidth=2, color='red', label='Single Neuron (Failed)', alpha=0.7)
+# The single neuron of Lab 2.3 never moved from a loss of ln 2 = 0.693
+ax2.axhline(y=0.693, color='red', linestyle='--', linewidth=2, alpha=0.7,
+            label='Single Neuron (stuck at 0.693)')
 ax2.plot(losses_mlp, linewidth=2, color='green', label='Multi-Layer (Success)')
-ax2.axhline(y=0.693, color='black', linestyle='--', linewidth=1, alpha=0.5)
 ax2.set_xlabel('Epoch', fontsize=12)
 ax2.set_ylabel('Loss (BCE)', fontsize=12)
 ax2.set_title('Loss Comparison', fontsize=13, fontweight='bold')
@@ -641,16 +644,18 @@ print("=" * 60)
 
 **Key Insight:** The hidden layer transforms the input space, making the data linearly separable in a higher-dimensional space. This is the fundamental principle behind deep learning.
 
+**A Note on Luck:** The seed at the top of the lab fixes the random starting weights. Remove it and run the lab several times: about one run in nine gets stuck with one of the four cases wrong (23 of 200 seeds in our test). A network this small can simply start in a bad place. The lab's closing message would still say "SUCCESS", so always read the results table, not the banner.
+
 ---
 
 ## Real-World Application: Binary Classification
 
-Let's apply our neuron to a real-world problem: classifying whether a person has diabetes based on medical measurements.
+Let's apply our neuron to a real-world problem. The dataset holds ten medical measurements for 442 diabetes patients, together with a score for how far the disease had progressed a year later. Our neuron will predict whether a patient's progression is above or below the median.
 
 ```python
 """
 Lab 2.5: Real-World Binary Classification
-Predicting diabetes from medical features
+Predicting fast or slow diabetes progression from medical features
 """
 import torch
 import torch.nn as nn
@@ -828,6 +833,8 @@ with torch.no_grad():
 ```
 
 ### Solution 2.3: Feature Importance (Diabetes)
+
+Run this directly after Lab 2.5, in the same session: it uses the trained `model` and the `diabetes` data from that lab.
 
 ```python
 # Extract weights from trained model

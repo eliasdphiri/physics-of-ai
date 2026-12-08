@@ -344,7 +344,7 @@ Solving this inequality:
 
 **Critical Value:** At $\eta = 0.5$, we have $x_{t+1} = x_t(1 - 1) = 0$: the particle lands on the minimum in a single step.
 
-For $0.5 < \eta < 1$, the factor $(1 - 2\eta)$ is negative. The particle jumps to the other side of the valley on every step, but each jump is smaller than the last, so it still converges, slowly when $\eta$ is close to 1 (this is the 0.99 run in Lab 1.2). For $\eta > 1$ the factor is below $-1$, each jump is larger than the last, and the system explodes (the 1.01 run).
+For $0.5 < \eta < 1$, the factor $(1 - 2\eta)$ is negative. The particle jumps to the other side of the valley on every step, but each jump is smaller than the last, so it still converges, slowly when $\eta$ is close to 1 (this is the 0.99 run in Lab 1.2). For $\eta > 1$ the factor is below $-1$: each jump is larger than the last, and the particle never comes back. In the 1.01 run each jump is only 2% larger, so after 30 steps the particle has drifted from 10 to about 18. Raise the learning rate to 1.5 and the distance doubles on every step, passing ten billion within 30 steps.
 
 **REMEMBER:** The maximum safe learning rate depends on the landscape's curvature. For general loss functions, we don't have a closed-form stability bound, so we must experiment or use adaptive optimizers.
 
@@ -423,6 +423,14 @@ for name, data in results.items():
 
 ![Output of Lab 1.3: SGD with Momentum](images/lab1_3_momentum_comparison.png)
 
+### Analyzing the Results
+
+- **Light momentum (0.5)** is the clear winner: it is within 0.01 of the minimum after 13 iterations.
+- **Vanilla SGD** is steady but slower. It has not quite reached 0.01 after 30 iterations (it gets there on the next one).
+- **Heavy momentum (0.9)** arrives at the bottom first, at speed, and shoots straight past it. After 30 iterations it is still swinging from one side to the other.
+
+Momentum is a trade. It adds speed, and that speed has to be shed again at the bottom.
+
 ### The Physics of Momentum
 
 With momentum $\beta$, the update rule becomes:
@@ -438,7 +446,7 @@ Where $v_t$ is the **velocity** (accumulated gradient).
 2. **Escape Local Minima:** Momentum can carry the particle over small bumps
 3. **Reduced Oscillation:** Dampens zigzagging in narrow valleys
 
-**TIP:** In production, momentum values between 0.9 and 0.99 are standard for deep learning.
+**TIP:** In production, momentum values between 0.9 and 0.99 are standard for deep learning. Those loss landscapes are long, narrow, noisy valleys, where the extra inertia pays off. On the small round bowl of this lab, 0.9 is too much.
 
 ---
 
@@ -519,6 +527,8 @@ print(f"Error: {abs(positions[-1] - target_minimum):.6f} m")
 ```
 
 ![Output of Lab 1.4: Shifted Potential Energy Landscape](images/lab1_4_shifted_parabola.png)
+
+After 40 iterations the particle is at 5.46, not yet at 5.00. This lab uses heavy momentum (0.9), so the particle is still swinging around the target, a little closer on every pass.
 
 **Key Insight:** The algorithm doesn't need to "know" where the minimum is. It only needs local gradient information. This is why gradient descent scales to billions of parameters: we never need the global view.
 

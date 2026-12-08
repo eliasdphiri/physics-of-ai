@@ -354,9 +354,11 @@ plt.show()
 
 **Analysis:**
 
-- **Vanilla SGD:** Gets stuck or makes very slow progress in the narrow valley
-- **SGD + Momentum:** Much better: momentum carries it through the valley
-- **Adam:** Often the fastest, adapting learning rates per parameter
+- **Vanilla SGD:** Finds the valley quickly, then crawls along its floor. After 10,000 steps it is at $(0.990, 0.979)$, close to the minimum at $(1, 1)$ but still not there
+- **SGD + Momentum:** The fastest here. Momentum carries it along the valley, and the loss is below 0.0001 after about 1,000 steps
+- **Adam:** Also reaches $(1, 1)$, in about 2,800 steps
+
+This is not a controlled race: Adam runs with a learning rate of 0.01 and the two SGD variants with 0.001, the values each is usually given. Change them and the order can change.
 
 **Why This Matters:** Real neural network loss landscapes are vastly more complex than Rosenbrock. Understanding how optimizers handle challenging terrain is critical for training deep networks.
 
@@ -672,11 +674,11 @@ for name, data in results.items():
 
 ![Output of Lab 3.4: Optimizer Comparison](images/lab3_4_optimizer_comparison.png)
 
-**Typical Observations:**
-- **Adam:** Usually finds the best minimum fastest
-- **SGD+Momentum:** More stable than vanilla SGD
-- **RMSprop:** Good middle ground
-- **Vanilla SGD:** Slowest, sometimes gets stuck
+**What the Lab Shows:**
+- **Vanilla SGD, RMSprop and Adam** all roll into the nearest valley and stop at $(1.27, 2.57)$, with a loss of 0.018. SGD settles after about 45 steps, Adam after about 80, and RMSprop, with its smaller learning rate, after about 300
+- **SGD+Momentum** is the only one to find the deepest valley. Its inertia carries it over the ridge to $(-1.31, 0.00)$, where the loss is $-0.795$
+
+Three of the four optimizers end in a local minimum, and the one that escapes is not the most sophisticated. No optimizer wins on every landscape. Adam is the common default because it works across many problems with little tuning, not because it always finds the lowest point.
 
 ---
 
@@ -825,7 +827,7 @@ In this chapter, you've learned:
 
 2. **Backpropagation is Automatic:** PyTorch computes gradients via the chain rule on computational graphs
 
-3. **Optimizers Matter:** Adam usually wins, but understanding SGD and momentum is essential
+3. **Optimizers Matter:** Adam is the usual default, but no optimizer wins everywhere: in Labs 3.2 and 3.4, plain momentum did better
 
 4. **Vanishing Gradients are Real:** Deep sigmoid networks fail; ReLU and residual connections solve this
 
