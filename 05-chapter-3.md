@@ -15,7 +15,7 @@
 
 In Chapter 1, we rolled a ball down a simple U-shaped valley. That was easy physics; you could solve it with high school calculus. One parameter, one dimension, one valley.
 
-But a modern Neural Network, like GPT-3, doesn't have just one parameter (x). It has **175 billion parameters**. Imagine a landscape not with North and East, but with 175 billion cardinal directions.
+But a modern Neural Network, like GPT-3, doesn't have just one parameter ($x$). It has **175 billion parameters**. Imagine a landscape not with North and East, but with 175 billion cardinal directions.
 
 This is **High-Dimensional Space**, and it's profoundly different from our intuition.
 
@@ -41,27 +41,22 @@ Which way should you walk?
 
 ### Mathematical Definition
 
-For a scalar function ℒ(θ) where θ = [θ₁, θ₂, ..., θₙ], the gradient is:
+For a scalar function $\mathcal{L}(\theta)$ where $\theta = (\theta_1, \theta_2, \dots, \theta_n)$, the gradient is:
 
-```text
-∇ℒ = [ ∂ℒ/∂θ₁ ]
-     [ ∂ℒ/∂θ₂ ]
-     [   ⋮    ]
-     [ ∂ℒ/∂θₙ ]
-```
+$$\nabla \mathcal{L} = \left( \frac{\partial \mathcal{L}}{\partial \theta_1}, \frac{\partial \mathcal{L}}{\partial \theta_2}, \dots, \frac{\partial \mathcal{L}}{\partial \theta_n} \right)$$
 
-Each component ∂ℒ/∂θᵢ tells you: *"If I increase θᵢ by a tiny amount, how much does the loss increase?"*
+Each component $\partial \mathcal{L} / \partial \theta_i$ answers one question: "If I increase $\theta_i$ by a tiny amount, how much does the loss increase?"
 
 ### Geometric Interpretation
 
-The gradient vector ∇ℒ points in the direction of **steepest ascent**: the direction that increases loss the fastest.
+The gradient vector $\nabla \mathcal{L}$ points in the direction of **steepest ascent**: the direction that increases loss the fastest.
 
 To minimize loss, we walk in the opposite direction:
 
-**θ_new = θ_old - η∇ℒ(θ_old)**
+$$\theta_{\text{new}} = \theta_{\text{old}} - \eta \nabla \mathcal{L}(\theta_{\text{old}})$$
 
 Where:
-- η is the **learning rate** (step size)
+- $\eta$ is the **learning rate** (step size)
 - The minus sign means "go downhill"
 
 **REMEMBER:** The gradient is a LOCAL property. It tells you which way is downhill RIGHT NOW, not where the global minimum is. This is both a limitation (you might miss the global minimum) and a strength (you don't need to know the entire landscape).
@@ -212,10 +207,10 @@ plt.show()
 
 **Key Observations:**
 
-1. **Spiral Path:** The trajectory spirals inward toward (0, 0)
+1. **Straight Path:** On this round bowl the downhill direction always points at the minimum, so the trajectory is a straight line to $(0, 0)$
 2. **Gradient Vectors:** Orange arrows show the negative gradient direction, always pointing toward the minimum
 3. **Exponential Decay:** Loss decreases exponentially (linear on log scale)
-4. **Final Convergence:** Reaches near-zero loss in ~30 iterations
+4. **Final Convergence:** The loss falls from 125 to below 0.001 in 30 iterations
 
 ---
 
@@ -223,7 +218,7 @@ plt.show()
 
 Not all landscapes are simple bowls. Let's try the famous **Rosenbrock function**, also known as "Rosenbrock's Valley", a classic optimization challenge.
 
-**ℒ(x, y) = (1-x)² + 100(y - x²)²**
+$$\mathcal{L}(x, y) = (1 - x)^2 + 100(y - x^2)^2$$
 
 This function has a narrow, curved valley that's difficult to navigate.
 
@@ -384,13 +379,13 @@ Backpropagation solves this by transmitting the error signal backward through th
 
 ### The Mathematics
 
-For a composite function ℒ = f(g(h(x))), the chain rule states:
+For a composite function $\mathcal{L} = f(g(h(x)))$, the chain rule states:
 
-**dℒ/dx = (dℒ/df)·(df/dg)·(dg/dh)·(dh/dx)**
+$$\frac{d\mathcal{L}}{dx} = \frac{d\mathcal{L}}{df} \cdot \frac{df}{dg} \cdot \frac{dg}{dh} \cdot \frac{dh}{dx}$$
 
-In a neural network with layers L₁, L₂, ..., Lₙ:
+In a neural network with layers $L_1, L_2, \dots, L_n$:
 
-**∂ℒ/∂w₁ = (∂ℒ/∂Lₙ)·(∂Lₙ/∂Lₙ₋₁)·...·(∂L₂/∂L₁)·(∂L₁/∂w₁)**
+$$\frac{\partial \mathcal{L}}{\partial w_1} = \frac{\partial \mathcal{L}}{\partial L_n} \cdot \frac{\partial L_n}{\partial L_{n-1}} \cdots \frac{\partial L_2}{\partial L_1} \cdot \frac{\partial L_1}{\partial w_1}$$
 
 **This is Force Transmission.** The error at the output creates a "force" that propagates backward, pushing on every weight along the path.
 
@@ -510,7 +505,7 @@ print("=" * 70)
 
 ### 1. Stochastic Gradient Descent (SGD)
 
-**θ_t = θ_(t-1) - η∇ℒ(θ_(t-1))**
+$$\theta_t = \theta_{t-1} - \eta \nabla \mathcal{L}(\theta_{t-1})$$
 
 **Pros:**
 - Simple and interpretable
@@ -523,9 +518,9 @@ print("=" * 70)
 
 ### 2. SGD with Momentum
 
-**v_t = βv_(t-1) + ∇ℒ**
+$$v_t = \beta v_{t-1} + \nabla \mathcal{L}$$
 
-**θ_t = θ_(t-1) - ηv_t**
+$$\theta_t = \theta_{t-1} - \eta v_t$$
 
 **Physics:** Heavy ball with inertia
 
@@ -534,13 +529,13 @@ print("=" * 70)
 - Builds speed in consistent directions
 - Can escape shallow local minima
 
-**Typical values:** β ∈ [0.9, 0.99]
+**Typical values:** $\beta \in [0.9, 0.99]$
 
 ### 3. RMSprop (Root Mean Square Propagation)
 
-**E[g²]_t = βE[g²]_(t-1) + (1-β)g_t²**
+$$E[g^2]_t = \beta E[g^2]_{t-1} + (1 - \beta) g_t^2$$
 
-**θ_t = θ_(t-1) - (η/√(E[g²]_t + ε))·g_t**
+$$\theta_t = \theta_{t-1} - \frac{\eta}{\sqrt{E[g^2]_t + \epsilon}}\, g_t$$
 
 **Key Idea:** Divide learning rate by running average of gradient magnitudes
 
@@ -552,13 +547,13 @@ print("=" * 70)
 
 **The current industry standard.**
 
-**m_t = β₁m_(t-1) + (1-β₁)g_t**  (momentum)
+$$m_t = \beta_1 m_{t-1} + (1 - \beta_1) g_t \qquad \text{(momentum)}$$
 
-**v_t = β₂v_(t-1) + (1-β₂)g_t²**  (RMSprop)
+$$v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2 \qquad \text{(RMSprop)}$$
 
-**m̂_t = m_t/(1-β₁^t),  v̂_t = v_t/(1-β₂^t)**  (bias correction)
+$$\hat{m}_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t} \qquad \text{(bias correction)}$$
 
-**θ_t = θ_(t-1) - (η/√(v̂_t) + ε)·m̂_t**
+$$\theta_t = \theta_{t-1} - \frac{\eta}{\sqrt{\hat{v}_t} + \epsilon}\, \hat{m}_t$$
 
 **Why It Works:**
 - Combines momentum (first moment) and RMSprop (second moment)
@@ -566,9 +561,9 @@ print("=" * 70)
 - Bias correction for early iterations
 
 **Typical hyperparameters:**
-- β₁ = 0.9 (momentum decay)
-- β₂ = 0.999 (variance decay)
-- η = 0.001 (learning rate)
+- $\beta_1 = 0.9$ (momentum decay)
+- $\beta_2 = 0.999$ (variance decay)
+- $\eta = 0.001$ (learning rate)
 
 ---
 
@@ -691,26 +686,26 @@ One of the biggest challenges in deep learning.
 
 ### The Mathematics
 
-In a deep network with L layers, the gradient of the loss with respect to weights in layer 1 is:
+In a deep network with $L$ layers, the gradient of the loss with respect to weights in layer 1 is:
 
-**∂ℒ/∂W₁ = (∂ℒ/∂aₗ)·(∂aₗ/∂aₗ₋₁)·...·(∂a₂/∂a₁)·(∂a₁/∂W₁)**
+$$\frac{\partial \mathcal{L}}{\partial W_1} = \frac{\partial \mathcal{L}}{\partial a_L} \cdot \frac{\partial a_L}{\partial a_{L-1}} \cdots \frac{\partial a_2}{\partial a_1} \cdot \frac{\partial a_1}{\partial W_1}$$
 
 This is a long chain of multiplications. If each derivative is small (e.g., 0.1), we get:
 
-**(0.1)¹⁰ = 10⁻¹⁰**
+$$(0.1)^{10} = 10^{-10}$$
 
 The gradient effectively vanishes!
 
 ### Why It Happens
 
 **With Sigmoid/Tanh:**
-- For large |z|, σ'(z) ≈ 0
+- For large $\lvert z \rvert$, $\sigma'(z) \approx 0$
 - In a 10-layer network, you're multiplying 10 small numbers
 - Early layers stop learning
 
 **With ReLU:**
-- For z > 0: gradient = 1 (no vanishing!)
-- For z < 0: gradient = 0 (dead neuron)
+- For $z > 0$: gradient = 1 (no vanishing!)
+- For $z < 0$: gradient = 0 (dead neuron)
 
 This is why ReLU revolutionized deep learning in 2012.
 
@@ -798,9 +793,11 @@ for name, model in [('Sigmoid', model_sigmoid), ('ReLU', model_relu)]:
 
 ![Output of Lab 3.5: Vanishing Gradient Demonstration (ReLU network)](images/lab3_5_gradient_flow_relu.png)
 
-**Expected Result:**
-- **Sigmoid:** Gradients in layer 1 are ~10⁻⁶ smaller than layer 10
-- **ReLU:** Gradients remain roughly similar across all layers
+**Expected Result:** The networks start from random weights, so the numbers change a little from run to run.
+- **Sigmoid:** The gradient in layer 1 is tens of millions of times smaller than in layer 10 (a ratio of about $5 \times 10^7$ in our runs)
+- **ReLU:** The gradient still shrinks on the way back, but by a factor of a few hundred to about a thousand: roughly a hundred thousand times less than with Sigmoid
+
+ReLU removes most of the problem, not all of it. The shrinkage that remains is what careful initialization and residual connections are for.
 
 ---
 
@@ -810,7 +807,7 @@ for name, model in [('Sigmoid', model_sigmoid), ('ReLU', model_relu)]:
 Test learning rates: [0.001, 0.01, 0.1, 1.0, 10.0] on a 2D quadratic. Plot all trajectories on one contour map.
 
 ### Exercise 3.2: Momentum Analysis
-For a narrow valley landscape: L(x, y) = x² + 100y², compare convergence with momentum values: [0, 0.5, 0.9, 0.99]
+For a narrow valley landscape: $L(x, y) = x^2 + 100y^2$, compare convergence with momentum values: [0, 0.5, 0.9, 0.99]
 
 ### Exercise 3.3: Build Your Own Optimizer
 Implement a simple optimizer from scratch that updates parameters using the gradient. Test it against PyTorch's SGD.

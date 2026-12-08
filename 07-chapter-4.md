@@ -61,7 +61,7 @@ A hidden layer grabs the edges of the rubber sheet and twists it. It warps the c
 
 Let's return to the problem that broke our model in Chapter 2: the Exclusive OR (XOR).
 
-| x₁ | x₂ | y |
+| $x_1$ | $x_2$ | $y$ |
 |----|----|----|
 | 0  | 0  | 0  |
 | 0  | 1  | 1  |
@@ -155,7 +155,7 @@ for inputs, p in zip(X, predictions):
 
 The loss starts near 0.69, the "random guessing" value we met in Lab 2.3, and this time it does not stay there. By epoch 900 it has fallen below 0.001, and the four rounded outputs read 0, 1, 1, 0. The hidden layer has learned how to combine the inputs to solve the paradox.
 
-The script also reports the number of trainable parameters: 17. The first layer has 2 × 4 weights and 4 biases, the second has 4 × 1 weights and 1 bias. Seventeen numbers are enough to do what no single neuron can.
+The script also reports the number of trainable parameters: 17. The first layer has $2 \times 4$ weights and 4 biases, the second has $4 \times 1$ weights and 1 bias. Seventeen numbers are enough to do what no single neuron can.
 
 ---
 
@@ -258,7 +258,7 @@ plt.show()
 
 The script prints the hidden coordinates of the four points:
 
-| Input | Hidden (h₁, h₂) | Output | Target |
+| Input | Hidden ($h_1, h_2$) | Output | Target |
 | --- | --- | --- | --- |
 | (0, 0) | (-0.99, -0.97) | 0.000 | 0 |
 | (0, 1) | (+0.99, -1.00) | 1.000 | 1 |
@@ -404,9 +404,9 @@ $$\text{parameters} = n_{out} \times (n_{in} + 1)$$
 
 | Network (layer sizes) | Calculation | Parameters |
 | --- | --- | --- |
-| 2 → 4 → 1 (Lab 4.1) | 4×3 + 1×5 | 17 |
-| 1 → 50 → 1 (Lab 4.3) | 50×2 + 1×51 | 151 |
-| 784 → 128 → 10 (a small digit classifier) | 128×785 + 10×129 | 101,770 |
+| $2 \to 4 \to 1$ (Lab 4.1) | $4 \times 3 + 1 \times 5$ | 17 |
+| $1 \to 50 \to 1$ (Lab 4.3) | $50 \times 2 + 1 \times 51$ | 151 |
+| $784 \to 128 \to 10$ (a small digit classifier) | $128 \times 785 + 10 \times 129$ | 101,770 |
 
 Each parameter is one axis of the loss landscape from Chapter 1. The small digit classifier in the last row is a ball rolling in a space with 101,770 dimensions.
 
@@ -564,7 +564,7 @@ plt.show()
 
 1. **Better at the Exam It Has Seen, Worse at the One It Has Not:** The unregularized network has a training error five times lower than the regularized one, and a test error about thirty times higher.
 
-2. **The Squiggle:** In the left plot, the red curve chases individual measurements. Between two noisy points near x = -1.7 it plunges to -4, far outside anything the data or the true law suggests. Nothing in the training loss objects, because there are no measurements there.
+2. **The Squiggle:** In the left plot, the red curve chases individual measurements. Between two noisy points near $x = -1.7$ it plunges to $-4$, far outside anything the data or the true law suggests. Nothing in the training loss objects, because there are no measurements there.
 
 3. **Below the Noise Floor:** We added noise with a standard deviation of 0.3, so its variance is 0.09. A model that has learned the law and nothing else should have a training error near 0.09. The regularized network sits at 0.073. The unregularized one sits at 0.015, far below the noise floor. A training error lower than the noise in your measurements is a red flag: the model is fitting the noise.
 
@@ -583,10 +583,10 @@ In Lab 4.1, change the hidden layer size from 4 to 2, and then to 1. Train each 
 Add a second activation inside the `__init__` method of Lab 4.1, `self.hidden_activation = nn.ReLU()`, and use it after `layer1` in `forward`. Keep the Sigmoid on the output, because `nn.BCELoss` only accepts values between 0 and 1. Rerun the training. Does it learn faster or slower?
 
 ### Exercise 4.3: Build a Bump by Hand
-Without any training, set the weights of a 1 → 2 → 1 network by hand so that its output is approximately 1 for inputs between 2 and 3 and approximately 0 everywhere else. Use sigmoid hidden neurons and a linear output. (Hint: this is the bump from the Universal Approximation section.)
+Without any training, set the weights of a $1 \to 2 \to 1$ network by hand so that its output is approximately 1 for inputs between 2 and 3 and approximately 0 everywhere else. Use sigmoid hidden neurons and a linear output. (Hint: this is the bump from the Universal Approximation section.)
 
 ### Exercise 4.4: Count the Parameters
-Calculate by hand the number of parameters in a 784 → 256 → 128 → 10 network. Then build it with `nn.Sequential` and check your answer with `sum(p.numel() for p in model.parameters())`.
+Calculate by hand the number of parameters in a $784 \to 256 \to 128 \to 10$ network. Then build it with `nn.Sequential` and check your answer with `sum(p.numel() for p in model.parameters())`.
 
 ### Exercise 4.5: Dropout vs. Weight Decay
 In Lab 4.4, remove the weight decay and insert `nn.Dropout(0.2)` after each ReLU. Remember to call `model.train()` before the training loop and `model.eval()` before measuring the test error. How does the test error compare with the two runs in the lab?
@@ -645,11 +645,11 @@ with torch.no_grad():
         print(f"x = {x:.1f} -> output = {y:.4f}")
 ```
 
-**Expected Result:** The output is 0.0000 at x = 0, 1.5, 3.5, and 5, and 0.9999 at x = 2.5. Two neurons, four weights, and no training: one bump.
+**Expected Result:** The output is 0.0000 at $x = 0$, 1.5, 3.5, and 5, and 0.9999 at $x = 2.5$. Two neurons, four weights, and no training: one bump.
 
 ### Solution 4.4: Count the Parameters
 
-Layer 1 has 256 × (784 + 1) = 200,960 parameters. Layer 2 has 128 × (256 + 1) = 32,896. Layer 3 has 10 × (128 + 1) = 1,290. The total is 235,146.
+Layer 1 has $256 \times (784 + 1) = 200{,}960$ parameters. Layer 2 has $128 \times (256 + 1) = 32{,}896$. Layer 3 has $10 \times (128 + 1) = 1{,}290$. The total is 235,146.
 
 ---
 

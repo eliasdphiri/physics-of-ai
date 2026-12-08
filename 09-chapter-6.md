@@ -169,8 +169,8 @@ plt.show()
 | Network | Step 0 | Step 25 | Step 49 (last) |
 | --- | --- | --- | --- |
 | Plain RNN | $9.7 \times 10^{-12}$ | $3.5 \times 10^{-6}$ | 0.26 |
-| LSTM (default, f = 0.5) | $7.9 \times 10^{-12}$ | $5.9 \times 10^{-7}$ | 0.11 |
-| LSTM (valve open, f = 0.95) | 0.071 | 0.035 | 0.12 |
+| LSTM (default, $f = 0.5$) | $7.9 \times 10^{-12}$ | $5.9 \times 10^{-7}$ | 0.11 |
+| LSTM (valve open, $f = 0.95$) | 0.071 | 0.035 | 0.12 |
 
 1. **A Straight Line on a Log Plot:** The plain RNN's curve is a straight line on a logarithmic axis, which is the signature of exponential decay. The influence of an input falls by more than ten orders of magnitude over 49 steps. That is a gain of about 0.61 per step and a time constant of about two steps. An input from 50 steps ago moves the final state by one part in a hundred billion: it is beyond the reach of any learning signal.
 

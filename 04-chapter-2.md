@@ -39,23 +39,23 @@ When enough electrical potential accumulates in the soma (exceeding a threshold)
 
 The digital version captures this behavior mathematically:
 
-**y = f(Σwᵢ·xᵢ + b)**
+$$y = f\left(\sum_{i=1}^{n} w_i x_i + b\right)$$
 
 Or in vector notation:
 
-**y = f(w^T·x + b)**
+$$y = f(w^\top x + b)$$
 
 Let's translate each component into physics terms:
 
-- **Inputs** (x₁, x₂, ..., xₙ): The incoming signals or forces acting on the system
-- **Weights** (w₁, w₂, ..., wₙ): Coupling constants that determine signal strength
-  - If wᵢ is large → strong connection (high conductivity)
-  - If wᵢ ≈ 0 → weak connection (insulator)
-  - If wᵢ < 0 → inhibitory connection (negative feedback)
-- **Bias** (b): The threshold energy or activation offset
-- **Activation Function** (f): The phase transition or nonlinearity
+- **Inputs** ($x_1, x_2, \dots, x_n$): The incoming signals or forces acting on the system
+- **Weights** ($w_1, w_2, \dots, w_n$): Coupling constants that determine signal strength
+  - If $w_i$ is large: strong connection (high conductivity)
+  - If $w_i \approx 0$: weak connection (insulator)
+  - If $w_i < 0$: inhibitory connection (negative feedback)
+- **Bias** ($b$): The threshold energy or activation offset
+- **Activation Function** ($f$): The phase transition or nonlinearity
 
-**REMEMBER:** The weighted sum Σwᵢxᵢ + b is a linear operation: it defines a hyperplane in input space. The activation function introduces nonlinearity, allowing neurons to model complex relationships.
+**REMEMBER:** The weighted sum $\sum_i w_i x_i + b$ is a linear operation: it defines a hyperplane in input space. The activation function introduces nonlinearity, allowing neurons to model complex relationships.
 
 ---
 
@@ -68,16 +68,18 @@ Imagine three forces acting on an object:
 - Force 2: 5 N pointing North
 - Force 3: 3 N pointing West
 
-The net force is: **F_net = 10î + 5ĵ - 3î = 7î + 5ĵ**
+The net force is:
+
+$$F_{\text{net}} = 10\hat{\imath} + 5\hat{\jmath} - 3\hat{\imath} = 7\hat{\imath} + 5\hat{\jmath}$$
 
 A neuron performs the same calculation:
 
-**z = w₁x₁ + w₂x₂ + w₃x₃ + b**
+$$z = w_1 x_1 + w_2 x_2 + w_3 x_3 + b$$
 
 Where:
-- xᵢ are the force magnitudes
-- wᵢ are the directional components
-- b is a constant bias force
+- $x_i$ are the force magnitudes
+- $w_i$ are the directional components
+- $b$ is a constant bias force
 
 ### Bias: The Threshold Shift
 
@@ -87,13 +89,13 @@ The bias term allows the neuron to fire even when all inputs are zero.
 
 ### Geometric Interpretation
 
-For a 2D input (x₁, x₂), the equation:
+For a 2D input $(x_1, x_2)$, the equation:
 
-**w₁x₁ + w₂x₂ + b = 0**
+$$w_1 x_1 + w_2 x_2 + b = 0$$
 
 defines a **line** in 2D space. This line is the **decision boundary**. Points on one side get classified as "1", points on the other side as "0".
 
-For 3D inputs, it's a plane. For n-dimensional inputs, it's a hyperplane.
+For 3D inputs, it's a plane. For $n$-dimensional inputs, it's a hyperplane.
 
 ---
 
@@ -101,9 +103,9 @@ For 3D inputs, it's a plane. For n-dimensional inputs, it's a hyperplane.
 
 A purely linear neuron is useless for complex problems. To understand why, consider this:
 
-If f(z) = z (identity function), then stacking multiple layers gives:
+If $f(z) = z$ (identity function), then stacking multiple layers gives:
 
-**y = W₃(W₂(W₁x)) = (W₃W₂W₁)x = W_combined·x**
+$$y = W_3(W_2(W_1 x)) = (W_3 W_2 W_1)x = W_{\text{combined}}\, x$$
 
 No matter how many layers you stack, you just get one big linear transformation. You haven't gained any expressiveness.
 
@@ -113,57 +115,53 @@ No matter how many layers you stack, you just get one big linear transformation.
 
 The original perceptron used:
 
-```text
-f(z) = { 1  if z ≥ 0
-       { 0  if z < 0
-```
+$$f(z) = 1 \text{ if } z \ge 0, \qquad f(z) = 0 \text{ if } z < 0$$
 
-**Physics Analogy:** A light switch. Below threshold → off. Above threshold → on.
+**Physics Analogy:** A light switch. Below threshold: off. Above threshold: on.
 
-**Problem:** Not differentiable at z = 0. Gradient descent breaks here because there's no gradient to follow.
+**Problem:** Not differentiable at $z = 0$, and flat everywhere else. The slope is zero wherever it exists, so gradient descent has nothing to follow.
 
 ### Sigmoid Function
 
 The modern solution:
 
-**σ(z) = 1/(1 + e^(-z))**
+$$\sigma(z) = \frac{1}{1 + e^{-z}}$$
 
 Properties:
 - Smooth and differentiable everywhere
-- Output range: (0, 1) → Interpretable as probability
-- Derivative: σ'(z) = σ(z)(1 - σ(z)) (convenient for backpropagation)
+- Output range: $(0, 1)$, interpretable as a probability
+- Derivative: $\sigma'(z) = \sigma(z)(1 - \sigma(z))$ (convenient for backpropagation)
 
-**Physics Analogy:** A phase transition like ice melting to water. At z = 0, you're at the transition point. Far from zero, you're fully solid (0) or fully liquid (1).
+**Physics Analogy:** A phase transition like ice melting to water. At $z = 0$, you're at the transition point. Far from zero, you're fully solid (0) or fully liquid (1).
 
 **Limitations:**
-- **Vanishing Gradients:** For large |z|, the gradient σ'(z) ≈ 0. This causes learning to stall in deep networks.
+- **Vanishing Gradients:** For large $\lvert z \rvert$, the gradient $\sigma'(z) \approx 0$. This causes learning to stall in deep networks.
 - **Not Zero-Centered:** Outputs are always positive, which can slow convergence.
 
 ### Hyperbolic Tangent (tanh)
 
-**tanh(z) = (e^z - e^(-z))/(e^z + e^(-z))**
+$$\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$$
 
 Properties:
-- Output range: (-1, 1) → Zero-centered
-- Steeper gradient than sigmoid near z = 0
-- Still suffers from vanishing gradients for large |z|
+- Output range: $(-1, 1)$, zero-centered
+- Steeper gradient than sigmoid near $z = 0$
+- Still suffers from vanishing gradients for large $\lvert z \rvert$
 
 ### ReLU (Rectified Linear Unit)
 
-```text
-ReLU(z) = max(0, z) = { z  if z > 0
-                      { 0  if z ≤ 0
-```
+$$\text{ReLU}(z) = \max(0, z)$$
+
+The output is $z$ when $z > 0$, and 0 otherwise.
 
 **Physics Analogy:** A diode in an electrical circuit. Current flows in one direction (forward bias) but is blocked in the reverse direction.
 
 **Why It Dominates Modern Deep Learning:**
-1. **No Vanishing Gradient Problem:** For z > 0, gradient is constant (1)
+1. **No Vanishing Gradient Problem:** For $z > 0$, gradient is constant (1)
 2. **Computational Efficiency:** Just a threshold operation
 3. **Sparsity:** Many neurons output exactly 0, creating sparse representations
 
 **Limitation:**
-- **Dying ReLU Problem:** If a neuron's weights push z permanently negative, gradient becomes 0 forever and the neuron never updates. Solution: Use variants like Leaky ReLU.
+- **Dying ReLU Problem:** If a neuron's weights push $z$ permanently negative, gradient becomes 0 forever and the neuron never updates. Solution: Use variants like Leaky ReLU.
 
 ---
 
@@ -272,7 +270,7 @@ Can a single neuron "think"? Let's teach one neuron to perform Boolean logic.
 
 Truth table for AND:
 
-| x₁ | x₂ | y |
+| $x_1$ | $x_2$ | $y$ |
 |----|----|----|
 | 0  | 0  | 0  |
 | 0  | 1  | 0  |
@@ -392,7 +390,7 @@ plt.show()
 
 **Analysis:**
 - The neuron successfully learns AND logic
-- The decision boundary is a straight line separating (1,1) from the rest
+- The decision boundary is a straight line separating $(1, 1)$ from the rest
 - Loss decreases exponentially, reaching near-zero
 
 ---
@@ -401,7 +399,7 @@ plt.show()
 
 Now let's try XOR (Exclusive OR):
 
-| x₁ | x₂ | y |
+| $x_1$ | $x_2$ | $y$ |
 |----|----|----|
 | 0  | 0  | 0  |
 | 0  | 1  | 1  |
@@ -526,12 +524,12 @@ This limitation nearly killed neural networks in the 1960s. In 1969, Marvin Mins
 
 A dataset is **linearly separable** if you can draw a straight line (or hyperplane in higher dimensions) that perfectly separates the classes.
 
-- AND, OR, NAND: Linearly separable ✓
-- XOR: NOT linearly separable ✗
+- AND, OR, NAND: linearly separable
+- XOR: not linearly separable
 
 **The XOR problem requires two lines:**
-- One line to separate (0,0) and (1,1) from the others
-- But you can't do it with a single line!
+- The points $(0, 0)$ and $(1, 1)$ share a class, but sit on opposite corners of the square
+- No single line can keep both of them on one side and $(0, 1)$ and $(1, 0)$ on the other
 
 **Solution:** Stack neurons into layers. This is the birth of **Multi-Layer Perceptrons (MLPs)**, which we'll build in Part II.
 
@@ -793,7 +791,9 @@ In the diabetes example, extract the weights from the trained model. Which medic
 ### Exercise 2.4: Custom Activation
 Implement a custom activation function:
 
-**f(z) = z/√(1 + z²)**  (an S-shaped curve, similar to Tanh)
+$$f(z) = \frac{z}{\sqrt{1 + z^2}}$$
+
+This is an S-shaped curve, similar to Tanh.
 
 Use it in the AND gate experiment. Does it work?
 
@@ -849,7 +849,7 @@ for name, weight in importance:
 
 In this chapter, you've learned:
 
-1. **Neurons are Weighted Summations:** They compute w^T·x + b and apply nonlinearity
+1. **Neurons are Weighted Summations:** They compute $w^\top x + b$ and apply a nonlinearity
 
 2. **Activation Functions Create Intelligence:** Linear systems cannot learn complex patterns; nonlinearity is essential
 
@@ -859,7 +859,7 @@ In this chapter, you've learned:
 
 5. **Hidden Layers Unlock Power:** Multiple neurons can create arbitrarily complex decision boundaries
 
-**REMEMBER:** A single neuron is a linear classifier with a nonlinear decision boundary (due to activation). To solve complex problems like XOR, we need depth: multiple layers transforming the input space.
+**REMEMBER:** A single neuron is a linear classifier. Its decision boundary is always a straight line (or a hyperplane), whatever activation it uses. To solve complex problems like XOR, we need depth: multiple layers transforming the input space.
 
 ---
 

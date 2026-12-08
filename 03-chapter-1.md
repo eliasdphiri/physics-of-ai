@@ -25,13 +25,13 @@ Artificial Intelligence works on the exact same principle. We don't "teach" a co
 
 When you hear that a model "learned" to recognize cats, what really happened is this: The model started with random garbage parameters, calculated how wrong it was (potential energy), felt which direction was downhill (gradient), took a step, and repeated this process millions of times until it settled at the bottom of the valley.
 
-**THEORY LAB:** In physics, potential energy U creates a force **F**. The relationship is:
+**THEORY LAB:** In physics, potential energy $U$ creates a force $F$. The relationship is:
 
-**F = -∇U**
+$$F = -\nabla U$$
 
-The force is the negative gradient of potential energy. In AI, we use the gradient of the Loss function ℒ to "push" our parameters θ toward the solution:
+The force is the negative gradient of potential energy. In AI, we use the gradient of the Loss function $\mathcal{L}$ to "push" our parameters $\theta$ toward the solution:
 
-**θ_new = θ_old - η∇ℒ(θ)**
+$$\theta_{\text{new}} = \theta_{\text{old}} - \eta \nabla \mathcal{L}(\theta)$$
 
 This is **Gradient Descent**: the law of gravity in parameter space.
 
@@ -41,11 +41,11 @@ This is **Gradient Descent**: the law of gravity in parameter space.
 
 Imagine you're standing on rugged terrain at night. You have:
 
-- **Longitude and Latitude** (θ₁, θ₂, ..., θₙ): These are the **Parameters** (weights and biases) of your model. You can adjust these values. They represent your position in parameter space.
+- **Longitude and Latitude** ($\theta_1, \theta_2, \dots, \theta_n$): These are the **Parameters** (weights and biases) of your model. You can adjust these values. They represent your position in parameter space.
 
-- **Altitude** (ℒ): This is the **Loss** (or Error). It's a scalar value that tells you how wrong your model is.
-  - High Altitude = High Error → The model is "dumb"
-  - Low Altitude = Low Error → The model is "smart"
+- **Altitude** ($\mathcal{L}$): This is the **Loss** (or Error). It's a scalar value that tells you how wrong your model is.
+  - High Altitude = High Error: the model is "dumb"
+  - Low Altitude = Low Error: the model is "smart"
   - Sea Level (Zero Error) = Perfect predictions
 
 Your goal is to reach the lowest point in the valley. But it's pitch dark, and you can only feel the slope of the ground beneath your feet.
@@ -92,15 +92,15 @@ If this runs without errors, your laboratory is operational.
 
 **Objective:** Simulate a physical system where a particle finds the minimum of a parabolic energy landscape using gradient descent.
 
-We'll simulate a simple 1D system: a particle trying to find the minimum point of a parabola U(x) = x². We mathematically know the minimum is at x = 0, but let's see if the machine can discover this using only local gradient information.
+We'll simulate a simple 1D system: a particle trying to find the minimum point of a parabola $U(x) = x^2$. We mathematically know the minimum is at $x = 0$, but let's see if the machine can discover this using only local gradient information.
 
 ### The Physics Setup
 
 - **System:** 1D parabolic potential well
-- **Particle:** Initial position at x₀ = 10.0 meters
-- **Potential Energy:** U(x) = x² Joules
-- **Force:** F(x) = -dU/dx = -2x Newtons
-- **Learning Rate (η):** 0.1 (dimensionless step size)
+- **Particle:** Initial position at $x_0 = 10.0$ meters
+- **Potential Energy:** $U(x) = x^2$ Joules
+- **Force:** $F(x) = -dU/dx = -2x$ Newtons
+- **Learning Rate ($\eta$):** 0.1 (dimensionless step size)
 - **Time Steps:** 20 iterations
 
 ### The Python Experiment
@@ -223,13 +223,13 @@ print("\nVisualization saved as 'lab1_1_gradient_descent_1d.png'")
 
 If you run this experiment, you'll observe several key phenomena:
 
-1. **Initial Rapid Descent:** At x = 10, the gradient is steep (dU/dx = 2x = 20). The force is strong, and the particle moves quickly.
+1. **Initial Rapid Descent:** At $x = 10$, the gradient is steep ($dU/dx = 2x = 20$). The force is strong, and the particle moves quickly.
 
-2. **Exponential Convergence:** The position decreases exponentially: 10 → 8.0 → 6.4 → 5.12...
+2. **Exponential Convergence:** The position decreases exponentially: $10 \to 8.0 \to 6.4 \to 5.12 \dots$
 
-3. **Gradient Decay:** As x → 0, the slope decreases. The force gets weaker. The particle gently settles at the bottom.
+3. **Gradient Decay:** As $x \to 0$, the slope decreases. The force gets weaker. The particle gently settles at the bottom.
 
-4. **Final State:** The particle reaches x ≈ 0.0000 (limited by floating-point precision).
+4. **Final State:** After 20 steps the particle is at $x \approx 0.115$. It has not reached zero, and it never will exactly: every step removes one fifth of the remaining distance.
 
 **Why This Matters in Production:**
 This exact gradient descent algorithm runs inside every deep learning framework when you call `model.fit()` or `optimizer.step()`. Understanding it means you'll know why your model converges in 50 epochs instead of 5000, or why it doesn't converge at all.
@@ -241,22 +241,22 @@ This exact gradient descent algorithm runs inside every deep learning framework 
 Let's derive why the convergence is exponential for this specific case.
 
 **Given:**
-- Potential Energy: U(x) = x²
-- Update Rule: x_(t+1) = x_t - η(dU/dx) = x_t - η·2x_t = x_t(1 - 2η)
+- Potential Energy: $U(x) = x^2$
+- Update Rule: $x_{t+1} = x_t - \eta \frac{dU}{dx} = x_t - \eta \cdot 2x_t = x_t(1 - 2\eta)$
 
 **Recursive Solution:**
 
-**x_t = x₀(1 - 2η)^t**
+$$x_t = x_0 (1 - 2\eta)^t$$
 
-For η = 0.1:
+For $\eta = 0.1$:
 
-**x_t = x₀·(0.8)^t**
+$$x_t = x_0 \cdot (0.8)^t$$
 
-This is **geometric decay** with ratio r = 0.8.
+This is **geometric decay** with ratio $r = 0.8$.
 
-After 10 steps: x₁₀ = 10·(0.8)¹⁰ ≈ 1.07 m
+After 10 steps: $x_{10} = 10 \cdot (0.8)^{10} \approx 1.07$ m
 
-After 20 steps: x₂₀ = 10·(0.8)²⁰ ≈ 0.115 m
+After 20 steps: $x_{20} = 10 \cdot (0.8)^{20} \approx 0.115$ m
 
 **REMEMBER:** Convergence rate depends on both the landscape curvature and the learning rate. For quadratic loss functions, gradient descent converges exponentially.
 
@@ -333,18 +333,18 @@ plt.show()
 
 ### Understanding the Stability Boundary
 
-For the update rule x_(t+1) = x_t(1 - 2η), stability requires:
+For the update rule $x_{t+1} = x_t(1 - 2\eta)$, stability requires:
 
-**|1 - 2η| < 1**
+$$\lvert 1 - 2\eta \rvert < 1$$
 
 Solving this inequality:
-- -1 < 1 - 2η < 1
-- -2 < -2η < 0
-- **0 < η < 1**
+- $-1 < 1 - 2\eta < 1$
+- $-2 < -2\eta < 0$
+- $0 < \eta < 1$
 
-**Critical Value:** At η = 0.5, we have x_(t+1) = x_t(1-1) = 0 instantly (overcorrection).
+**Critical Value:** At $\eta = 0.5$, we have $x_{t+1} = x_t(1 - 1) = 0$: the particle lands on the minimum in a single step.
 
-For η > 0.5, the factor (1-2η) becomes negative, causing oscillations with growing amplitude: the system explodes.
+For $0.5 < \eta < 1$, the factor $(1 - 2\eta)$ is negative. The particle jumps to the other side of the valley on every step, but each jump is smaller than the last, so it still converges, slowly when $\eta$ is close to 1 (this is the 0.99 run in Lab 1.2). For $\eta > 1$ the factor is below $-1$, each jump is larger than the last, and the system explodes (the 1.01 run).
 
 **REMEMBER:** The maximum safe learning rate depends on the landscape's curvature. For general loss functions, we don't have a closed-form stability bound, so we must experiment or use adaptive optimizers.
 
@@ -425,13 +425,13 @@ for name, data in results.items():
 
 ### The Physics of Momentum
 
-With momentum β, the update rule becomes:
+With momentum $\beta$, the update rule becomes:
 
-**v_t = βv_(t-1) - η∇ℒ**
+$$v_t = \beta v_{t-1} - \eta \nabla \mathcal{L}$$
 
-**θ_t = θ_(t-1) + v_t**
+$$\theta_t = \theta_{t-1} + v_t$$
 
-Where v_t is the **velocity** (accumulated gradient).
+Where $v_t$ is the **velocity** (accumulated gradient).
 
 **Benefits:**
 1. **Faster Convergence:** The particle builds up speed in consistent directions
@@ -526,7 +526,7 @@ print(f"Error: {abs(positions[-1] - target_minimum):.6f} m")
 
 ## Real-World Connection: Training a Simple Model
 
-Let's connect this to actual machine learning. We'll train a trivial linear model to predict y = 2x + 3.
+Let's connect this to actual machine learning. We'll train a trivial linear model to predict $y = 2x + 3$.
 
 ### The Experiment
 
@@ -642,17 +642,17 @@ plt.show()
 
 ### Exercise 1.1: Friction and Viscosity
 Modify Lab 1.1 to use `momentum=0.9`. How does this change:
-- The number of iterations to reach |x| < 0.001?
+- The number of iterations to reach $\lvert x \rvert < 0.001$?
 - The smoothness of the trajectory?
 
-### Exercise 1.2: Asymmetric Landscape
-Create a loss function U(x) = x⁴ - 4x² (double-well potential). Start the particle at x = 3 with learning rate 0.05. Does it find the global minimum at x = ±√2? Why or why not?
+### Exercise 1.2: Double-Well Landscape
+Create a loss function $U(x) = x^4 - 4x^2$ (double-well potential). It has two equally deep minima, at $x = \pm\sqrt{2}$. Start the particle at $x = 3$ with learning rate 0.05. Which minimum does it end in, and why?
 
 ### Exercise 1.3: Learning Rate Schedule
-Implement a **learning rate decay**: Start with η₀ = 0.5, then multiply by 0.9 every 5 iterations. Compare convergence with constant learning rate.
+Implement a **learning rate decay**: Start with $\eta_0 = 0.5$, then multiply by 0.9 every 5 iterations. Compare convergence with constant learning rate.
 
 ### Exercise 1.4: 2D Gradient Descent
-Extend Lab 1.1 to 2D: U(x, y) = x² + y². Start at (10, 10). Plot the trajectory on a 2D contour plot of the energy landscape.
+Extend Lab 1.1 to 2D: $U(x, y) = x^2 + y^2$. Start at $(10, 10)$. Plot the trajectory on a 2D contour plot of the energy landscape.
 
 **Hint:**
 ```python
@@ -670,26 +670,31 @@ optimizer = torch.optim.SGD([x, y], lr=0.1)
 ```python
 import torch
 
-position_no_momentum = torch.tensor([10.0], requires_grad=True)
-position_with_momentum = torch.tensor([10.0], requires_grad=True)
+def iterations_to_settle(momentum, threshold=0.001, max_steps=500):
+    """Return the first iteration from which |x| stays below the threshold"""
+    position = torch.tensor([10.0], requires_grad=True)
+    optimizer = torch.optim.SGD([position], lr=0.1, momentum=momentum)
 
-opt1 = torch.optim.SGD([position_no_momentum], lr=0.1)
-opt2 = torch.optim.SGD([position_with_momentum], lr=0.1, momentum=0.9)
-
-for t in range(50):
-    for pos, opt in [(position_no_momentum, opt1), (position_with_momentum, opt2)]:
-        opt.zero_grad()
-        energy = pos ** 2
+    last_outside = 0
+    for t in range(1, max_steps + 1):
+        optimizer.zero_grad()
+        energy = position ** 2
         energy.backward()
-        opt.step()
-        
-        if abs(pos.item()) < 0.001:
-            name = "No Momentum" if opt == opt1 else "With Momentum"
-            print(f"{name} converged at iteration {t+1}")
-            break
+        optimizer.step()
+
+        if abs(position.item()) >= threshold:
+            last_outside = t
+
+    return last_outside + 1
+
+
+for momentum in [0.0, 0.5, 0.9]:
+    print(f"momentum={momentum}: settles at iteration {iterations_to_settle(momentum)}")
 ```
 
-**Expected Result:** Momentum converges faster (~15 iterations vs ~25 iterations).
+**Expected Result:** Without momentum the particle settles at iteration 42. With `momentum=0.9` it needs 172: the heavy ball overshoots the bottom and swings from side to side before it comes to rest, so the trajectory is no longer smooth. Light momentum (0.5) is the fastest of the three, at 27 iterations.
+
+**Key Insight:** Momentum is not free speed. On a simple round bowl, too much of it makes convergence slower. It earns its place in long, narrow valleys, which we meet in Chapter 3.
 
 ### Solution 1.2: Double-Well Potential
 
@@ -717,20 +722,20 @@ plt.figure(figsize=(10, 6))
 plt.plot(x_range, y_range, 'b-', linewidth=2, label='U(x) = x⁴ - 4x²')
 plt.plot(trajectory, [x**4 - 4*x**2 for x in trajectory], 
          'ro-', markersize=3, label='Particle Path')
-plt.axvline(x=np.sqrt(2), color='g', linestyle='--', label='Global Minima (±√2)')
+plt.axvline(x=np.sqrt(2), color='g', linestyle='--', label='Minima (±√2)')
 plt.axvline(x=-np.sqrt(2), color='g', linestyle='--')
 plt.xlabel('Position x')
 plt.ylabel('Potential Energy U(x)')
-plt.title('Double-Well Potential: Local vs Global Minimum')
+plt.title('Double-Well Potential: Two Equally Deep Minima')
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.show()
 
 print(f"Final position: {trajectory[-1]:.4f}")
-print(f"Global minimum at: ±{np.sqrt(2):.4f}")
+print(f"Minima at: ±{np.sqrt(2):.4f}")
 ```
 
-**Key Insight:** The particle gets trapped in the local minimum near x ≈ 1.4 instead of finding the global minimum at ±√2. This demonstrates the **local minima problem** in optimization.
+**Key Insight:** The particle ends at $x \approx -1.414$, which is $-\sqrt{2}$: the well on the far side from where it started. The slope at $x = 3$ is 84, so the first step is $0.05 \times 84 = 4.2$ wide and carries the particle over the hill at $x = 0$ to $x = -1.2$. From there it slides gently to the bottom of the left well. Both wells are equally deep, so either one is a correct answer. Which one the particle ends in is decided by the starting point and the learning rate, not by which is better. When the wells have different depths, the same behaviour can leave the particle in the shallower one: this is the **local minima problem** in optimization.
 
 ---
 
@@ -742,7 +747,7 @@ In this chapter, you've learned:
 
 2. **Gradient Descent is Gravity:** The gradient vector points "uphill," and we move in the opposite direction to descend.
 
-3. **Learning Rates Control Stability:** Too high → explosion; too low → slow convergence.
+3. **Learning Rates Control Stability:** Too high and the system explodes; too low and convergence is slow.
 
 4. **Momentum Accelerates Convergence:** Adding velocity terms helps overcome local bumps and speeds up descent.
 

@@ -203,13 +203,13 @@ The script prints the full distribution at each temperature:
 | 2.0 | 57.30% | 21.08% | 12.79% | 7.75% | 1.05% | 0.03% | 1.159 |
 | 10.0 | 25.63% | 20.98% | 18.98% | 17.18% | 11.51% | 5.72% | 1.707 |
 
-1. **T = 0.1 (Solid):** "mat" holds essentially all the probability. A gap of 2 logits has become a gap of 20, and $e^{-20}$ is two parts in a billion. The model is rigid, and ten samples give "mat" ten times.
+1. **$T = 0.1$ (Solid):** "mat" holds essentially all the probability. A gap of 2 logits has become a gap of 20, and $e^{-20}$ is two parts in a billion. The model is rigid, and ten samples give "mat" ten times.
 
-2. **T = 1.0 (Liquid):** "mat" is still the clear favorite at 83%, but "couch" and "floor" have a fighting chance. This is the distribution the network itself produced, and the default setting in most APIs. Our ten samples contained "mat" eight times and "couch" twice.
+2. **$T = 1.0$ (Liquid):** "mat" is still the clear favorite at 83%, but "couch" and "floor" have a fighting chance. This is the distribution the network itself produced, and the default setting in most APIs. Our ten samples contained "mat" eight times and "couch" twice.
 
-3. **T = 2.0 (Gas):** The bars flatten out. "mat" drops to about 57%, and "moon" climbs from 0.03% to about 1%, more than a thirty-fold increase. The model is getting "creative."
+3. **$T = 2.0$ (Gas):** The bars flatten out. "mat" drops to about 57%, and "moon" climbs from 0.03% to about 1%, more than a thirty-fold increase. The model is getting "creative."
 
-4. **T = 10.0 (Plasma):** The bars are close to level. "mat" falls to about 26%, and even "toaster" reaches about 6%. In our run a "moon" appeared among ten samples. The entropy, 1.707, is close to the maximum $\ln 6 = 1.792$ of pure noise.
+4. **$T = 10.0$ (Plasma):** The bars are close to level. "mat" falls to about 26%, and even "toaster" reaches about 6%. In our run a "moon" appeared among ten samples. The entropy, 1.707, is close to the maximum $\ln 6 = 1.792$ of pure noise.
 
 5. **The network never changed:** All four panels come from the same six logits. Temperature is applied after the model has finished thinking. It cannot add knowledge; it only decides how strictly the model's preferences are followed.
 
