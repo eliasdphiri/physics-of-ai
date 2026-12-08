@@ -325,11 +325,11 @@ print(f"\nMLP 784 -> 128 -> 10: {sum(p.numel() for p in mlp.parameters())} param
 
 ### Analyzing the Optical Path
 
-- **Input:** A $28 	imes 28$ grid of intensity values.
+- **Input:** A $28 \times 28$ grid of intensity values.
 - **Conv1:** Scans the grid, creating 8 "maps" of features (edges, corners).
-- **Pool1:** Shrinks the maps to $14 	imes 14$ to save processing power.
+- **Pool1:** Shrinks the maps to $14 \times 14$ to save processing power.
 - **Conv2:** Scans the simpler maps to find complex combinations (shapes, loops).
-- **Pool2:** Shrinks to $7 	imes 7$.
+- **Pool2:** Shrinks to $7 \times 7$.
 - **FC:** Looks at the combination of shapes and decides "That is the number 5."
 
 Two patterns in the printout are worth remembering.
@@ -592,7 +592,7 @@ for name, make_model in [('MLP', make_mlp), ('Symmetric CNN', make_symmetric_cnn
 | MLP | 97.8% | 97.3% |
 | Symmetric CNN | 98.7% | 94.9% |
 
-The MLP barely notices: the half-point difference is ordinary run-to-run noise. It never used the arrangement of the pixels, so nothing was lost when the arrangement was destroyed. The CNN's error rate roughly quadruples, from 1.3% to 5.1%. Its $3 	imes 3$ kernels assume that neighboring pixels belong together, and after scrambling, the neighbors are strangers. The CNN's advantage comes entirely from an assumption about the structure of images. Remove the structure and the advantage goes with it.
+The MLP barely notices: the half-point difference is ordinary run-to-run noise. It never used the arrangement of the pixels, so nothing was lost when the arrangement was destroyed. The CNN's error rate roughly quadruples, from 1.3% to 5.1%. Its $3 \times 3$ kernels assume that neighboring pixels belong together, and after scrambling, the neighbors are strangers. The CNN's advantage comes entirely from an assumption about the structure of images. Remove the structure and the advantage goes with it.
 
 ### Solution 5.5: Field of View
 

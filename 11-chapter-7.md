@@ -119,7 +119,7 @@ plt.show()
 
 ### Analyzing the Results
 
-| Time $t$ | Measured $\langle r^2 angle$ | Theory $2t$ | Typical distance |
+| Time $t$ | Measured $\langle r^2 \rangle$ | Theory $2t$ | Typical distance |
 | --- | --- | --- | --- |
 | 10 | 20.0 | 20 | 4.5 |
 | 100 | 200.8 | 200 | 14.2 |
