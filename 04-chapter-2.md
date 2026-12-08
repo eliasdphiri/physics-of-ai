@@ -105,7 +105,7 @@ A purely linear neuron is useless for complex problems. To understand why, consi
 
 If $f(z) = z$ (identity function), then stacking multiple layers gives:
 
-$$y = W_3(W_2(W_1 x)) = (W_3 W_2 W_1)x = W_{\text{combined}}\, x$$
+$$y = W_3(W_2(W_1 x)) = (W_3 W_2 W_1)x = W_{\text{combined}} x$$
 
 No matter how many layers you stack, you just get one big linear transformation. You haven't gained any expressiveness.
 

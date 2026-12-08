@@ -535,7 +535,7 @@ $$\theta_t = \theta_{t-1} - \eta v_t$$
 
 $$E[g^2]_t = \beta E[g^2]_{t-1} + (1 - \beta) g_t^2$$
 
-$$\theta_t = \theta_{t-1} - \frac{\eta}{\sqrt{E[g^2]_t + \epsilon}}\, g_t$$
+$$\theta_t = \theta_{t-1} - \frac{\eta}{\sqrt{E[g^2]_t + \epsilon}} g_t$$
 
 **Key Idea:** Divide learning rate by running average of gradient magnitudes
 
@@ -553,7 +553,7 @@ $$v_t = \beta_2 v_{t-1} + (1 - \beta_2) g_t^2 \qquad \text{(RMSprop)}$$
 
 $$\hat{m}_t = \frac{m_t}{1 - \beta_1^t}, \qquad \hat{v}_t = \frac{v_t}{1 - \beta_2^t} \qquad \text{(bias correction)}$$
 
-$$\theta_t = \theta_{t-1} - \frac{\eta}{\sqrt{\hat{v}_t} + \epsilon}\, \hat{m}_t$$
+$$\theta_t = \theta_{t-1} - \frac{\eta}{\sqrt{\hat{v}_t} + \epsilon} \hat{m}_t$$
 
 **Why It Works:**
 - Combines momentum (first moment) and RMSprop (second moment)
