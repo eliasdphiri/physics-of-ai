@@ -15,7 +15,7 @@
 
 In Chapter 1, we learned that intelligence is energy minimization. But what exactly is being minimized? What structure performs the computation?
 
-If Machine Learning is the study of materials, the **Neuron** is the atom. Everything in modern AI—from Siri to GPT-4 to AlphaFold—is made of these tiny processing units chained together in vast networks.
+If Machine Learning is the study of materials, the **Neuron** is the atom. Everything in modern AI, from Siri to GPT-4 to AlphaFold, is made of these tiny processing units chained together in vast networks.
 
 A single neuron is beautifully simple. It takes inputs, multiplies them by weights, adds a bias, and passes the result through an activation function. Yet from this simplicity emerges all of machine intelligence.
 
@@ -33,7 +33,7 @@ A biological neuron has three main components:
 2. **Cell Body (Soma):** Integration center (processes signals)
 3. **Axon:** Output transmitter (sends signal to other neurons)
 
-When enough electrical potential accumulates in the soma (exceeding a threshold), the neuron "fires"—sending an action potential down the axon.
+When enough electrical potential accumulates in the soma (exceeding a threshold), the neuron "fires", sending an action potential down the axon.
 
 ### The Artificial Neuron (Perceptron)
 
@@ -55,7 +55,7 @@ Let's translate each component into physics terms:
 - **Bias** (b): The threshold energy or activation offset
 - **Activation Function** (f): The phase transition or nonlinearity
 
-**REMEMBER:** The weighted sum Σwᵢxᵢ + b is a linear operation—it defines a hyperplane in input space. The activation function introduces nonlinearity, allowing neurons to model complex relationships.
+**REMEMBER:** The weighted sum Σwᵢxᵢ + b is a linear operation: it defines a hyperplane in input space. The activation function introduces nonlinearity, allowing neurons to model complex relationships.
 
 ---
 
@@ -65,7 +65,7 @@ Let's translate each component into physics terms:
 
 Imagine three forces acting on an object:
 - Force 1: 10 N pointing East
-- Force 2: 5 N pointing North  
+- Force 2: 5 N pointing North
 - Force 3: 3 N pointing West
 
 The net force is: **F_net = 10î + 5ĵ - 3î = 7î + 5ĵ**
@@ -81,9 +81,9 @@ Where:
 
 ### Bias: The Threshold Shift
 
-The bias term allows the neuron to fire even when all inputs are zero. 
+The bias term allows the neuron to fire even when all inputs are zero.
 
-**Physical Analogy:** Think of a spring-loaded trigger. The bias determines how much force is needed to pull the trigger. A high positive bias means the trigger is "hair-trigger sensitive"—it fires easily. A large negative bias means the trigger is stiff—you need strong input signals to activate it.
+**Physical Analogy:** Think of a spring-loaded trigger. The bias determines how much force is needed to pull the trigger. A high positive bias means the trigger is "hair-trigger sensitive": it fires easily. A large negative bias means the trigger is stiff: you need strong input signals to activate it.
 
 ### Geometric Interpretation
 
@@ -113,7 +113,7 @@ No matter how many layers you stack, you just get one big linear transformation.
 
 The original perceptron used:
 
-```
+```text
 f(z) = { 1  if z ≥ 0
        { 0  if z < 0
 ```
@@ -135,7 +135,7 @@ Properties:
 
 **Physics Analogy:** A phase transition like ice melting to water. At z = 0, you're at the transition point. Far from zero, you're fully solid (0) or fully liquid (1).
 
-**Limitations:** 
+**Limitations:**
 - **Vanishing Gradients:** For large |z|, the gradient σ'(z) ≈ 0. This causes learning to stall in deep networks.
 - **Not Zero-Centered:** Outputs are always positive, which can slow convergence.
 
@@ -150,7 +150,7 @@ Properties:
 
 ### ReLU (Rectified Linear Unit)
 
-```
+```text
 ReLU(z) = max(0, z) = { z  if z > 0
                       { 0  if z ≤ 0
 ```
@@ -162,7 +162,7 @@ ReLU(z) = max(0, z) = { z  if z > 0
 2. **Computational Efficiency:** Just a threshold operation
 3. **Sparsity:** Many neurons output exactly 0, creating sparse representations
 
-**Limitation:** 
+**Limitation:**
 - **Dying ReLU Problem:** If a neuron's weights push z permanently negative, gradient becomes 0 forever and the neuron never updates. Solution: Use variants like Leaky ReLU.
 
 ---
@@ -255,10 +255,12 @@ print("3. ReLU: Constant gradient for z > 0, zero for z < 0")
 print("4. Leaky ReLU: Small gradient for z < 0, preventing 'dead neurons'")
 ```
 
+![Output of Lab 2.1: Activation Function Comparison](images/lab2_1_activation_functions.png)
+
 **Key Insights:**
 - **Sigmoid/Tanh:** Smooth phase transitions but gradients die far from origin
 - **ReLU:** Sharp transition but maintains gradient for positive inputs
-- **Leaky ReLU:** Best of both worlds—maintains some gradient everywhere
+- **Leaky ReLU:** Best of both worlds: maintains some gradient everywhere
 
 ---
 
@@ -386,6 +388,8 @@ plt.savefig('lab2_2_and_gate.png', dpi=300, bbox_inches='tight')
 plt.show()
 ```
 
+![Output of Lab 2.2A: Teaching a Neuron to Compute AND](images/lab2_2_and_gate.png)
+
 **Analysis:**
 - The neuron successfully learns AND logic
 - The decision boundary is a straight line separating (1,1) from the rest
@@ -393,7 +397,7 @@ plt.show()
 
 ---
 
-## Lab 2.3: The XOR Wall—When One Neuron Isn't Enough
+## Lab 2.3: The XOR Wall (When One Neuron Isn't Enough)
 
 Now let's try XOR (Exclusive OR):
 
@@ -511,6 +515,8 @@ print("The data is NOT linearly separable.")
 print("Solution: We need MULTIPLE neurons (layers).")
 print("=" * 60)
 ```
+
+![Output of Lab 2.3: The XOR Problem](images/lab2_3_xor_failure.png)
 
 **The Historic Failure:**
 
@@ -633,6 +639,8 @@ print("Hidden neurons create NONLINEAR decision boundaries.")
 print("=" * 60)
 ```
 
+![Output of Lab 2.4: Solving XOR with Multiple Neurons](images/lab2_4_xor_solved.png)
+
 **Key Insight:** The hidden layer transforms the input space, making the data linearly separable in a higher-dimensional space. This is the fundamental principle behind deep learning.
 
 ---
@@ -754,6 +762,8 @@ plt.show()
 print(f"\nFinal Test Accuracy: {test_accuracies[-1]:.2%}")
 ```
 
+![Output of Lab 2.5: Real-World Binary Classification](images/lab2_5_diabetes_classification.png)
+
 **Why This Matters in Production:**
 - Logistic regression (single neuron) is still widely used in medicine, finance, and marketing
 - It's interpretable: you can explain which features contribute to predictions
@@ -849,7 +859,7 @@ In this chapter, you've learned:
 
 5. **Hidden Layers Unlock Power:** Multiple neurons can create arbitrarily complex decision boundaries
 
-**REMEMBER:** A single neuron is a linear classifier with a nonlinear decision boundary (due to activation). To solve complex problems like XOR, we need depth—multiple layers transforming the input space.
+**REMEMBER:** A single neuron is a linear classifier with a nonlinear decision boundary (due to activation). To solve complex problems like XOR, we need depth: multiple layers transforming the input space.
 
 ---
 
@@ -857,4 +867,8 @@ In this chapter, you've learned:
 
 We've mastered the atom. In **Chapter 3**, we'll study the force that moves these atoms through parameter space: **Gradient Descent** in high dimensions. We'll learn about backpropagation, the chain rule of calculus that allows us to train networks with millions of parameters.
 
-Then in **Part II**, we'll assemble these atoms into molecules—full Neural Networks capable of seeing, reading, and reasoning.
+Then in **Part II**, we'll assemble these atoms into molecules: full Neural Networks capable of seeing, reading, and reasoning.
+
+---
+
+[Previous: Chapter 1](03-chapter-1.md) | [Contents](SUMMARY.md) | [Next: Chapter 3](05-chapter-3.md)

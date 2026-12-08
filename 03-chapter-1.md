@@ -15,13 +15,13 @@
 
 ## The Physics of Learning
 
-You're standing at the summit of Mount Stupid. Below you lies the Valley of Understanding. You can't see the bottom—it's dark, foggy, and the terrain is treacherous. But you have one tool: your feet. You can feel which way is downhill.
+You're standing at the summit of Mount Stupid. Below you lies the Valley of Understanding. You can't see the bottom: it's dark, foggy, and the terrain is treacherous. But you have one tool: your feet. You can feel which way is downhill.
 
 This is Machine Learning.
 
 In classical mechanics, a ball placed at the top of a bowl will roll to the bottom. Why? Because **the universe prefers states of lowest potential energy**. This isn't philosophy; it's the Second Law of Thermodynamics. Systems naturally evolve toward minimum energy configurations.
 
-Artificial Intelligence works on the exact same principle. We don't "teach" a computer in the human sense—we don't give it lectures or homework. Instead, we construct a mathematical bowl (a **Loss Function**) and "drop" the computer into it. The computer's job is simply to find the bottom.
+Artificial Intelligence works on the exact same principle. We don't "teach" a computer in the human sense; we don't give it lectures or homework. Instead, we construct a mathematical bowl (a **Loss Function**) and "drop" the computer into it. The computer's job is simply to find the bottom.
 
 When you hear that a model "learned" to recognize cats, what really happened is this: The model started with random garbage parameters, calculated how wrong it was (potential energy), felt which direction was downhill (gradient), took a step, and repeated this process millions of times until it settled at the bottom of the valley.
 
@@ -33,7 +33,7 @@ The force is the negative gradient of potential energy. In AI, we use the gradie
 
 **θ_new = θ_old - η∇ℒ(θ)**
 
-This is **Gradient Descent**—the law of gravity in parameter space.
+This is **Gradient Descent**: the law of gravity in parameter space.
 
 ---
 
@@ -67,7 +67,7 @@ pip install torch numpy matplotlib
 ```
 
 **What These Tools Do:**
-- `torch`: PyTorch—our physics engine for automatic differentiation
+- `torch`: PyTorch, our physics engine for automatic differentiation
 - `numpy`: Numerical computing library for array operations
 - `matplotlib`: Scientific plotting library for visualizing our results
 
@@ -217,6 +217,8 @@ plt.show()
 print("\nVisualization saved as 'lab1_1_gradient_descent_1d.png'")
 ```
 
+![Output of Lab 1.1: Gradient Descent in 1D](images/lab1_1_gradient_descent_1d.png)
+
 ### Analyzing the Results
 
 If you run this experiment, you'll observe several key phenomena:
@@ -230,7 +232,7 @@ If you run this experiment, you'll observe several key phenomena:
 4. **Final State:** The particle reaches x ≈ 0.0000 (limited by floating-point precision).
 
 **Why This Matters in Production:**
-This exact gradient descent algorithm runs inside every deep learning framework when you call `model.fit()` or `optimizer.step()`. Understanding it means you'll know why your model converges in 50 epochs instead of 5000—or why it doesn't converge at all.
+This exact gradient descent algorithm runs inside every deep learning framework when you call `model.fit()` or `optimizer.step()`. Understanding it means you'll know why your model converges in 50 epochs instead of 5000, or why it doesn't converge at all.
 
 ---
 
@@ -260,7 +262,7 @@ After 20 steps: x₂₀ = 10·(0.8)²⁰ ≈ 0.115 m
 
 ---
 
-## Lab 1.2: The Danger Zone—Exploding Gradients
+## Lab 1.2: The Danger Zone (Exploding Gradients)
 
 **Objective:** Understand what happens when the learning rate is too large.
 
@@ -327,6 +329,8 @@ plt.savefig('lab1_2_learning_rate_comparison.png', dpi=300, bbox_inches='tight')
 plt.show()
 ```
 
+![Output of Lab 1.2: Exploding Gradients](images/lab1_2_learning_rate_comparison.png)
+
 ### Understanding the Stability Boundary
 
 For the update rule x_(t+1) = x_t(1 - 2η), stability requires:
@@ -340,17 +344,17 @@ Solving this inequality:
 
 **Critical Value:** At η = 0.5, we have x_(t+1) = x_t(1-1) = 0 instantly (overcorrection).
 
-For η > 0.5, the factor (1-2η) becomes negative, causing oscillations with growing amplitude—the system explodes.
+For η > 0.5, the factor (1-2η) becomes negative, causing oscillations with growing amplitude: the system explodes.
 
 **REMEMBER:** The maximum safe learning rate depends on the landscape's curvature. For general loss functions, we don't have a closed-form stability bound, so we must experiment or use adaptive optimizers.
 
 ---
 
-## Lab 1.3: Adding Friction—Momentum-Based Optimization
+## Lab 1.3: Adding Friction (Momentum-Based Optimization)
 
 **Objective:** Improve convergence speed by adding momentum.
 
-In physics, a heavy ball rolling down a hill doesn't stop immediately when the slope flattens—it has inertia. We can add this property to our optimizer.
+In physics, a heavy ball rolling down a hill doesn't stop immediately when the slope flattens; it has inertia. We can add this property to our optimizer.
 
 ### The Experiment
 
@@ -417,6 +421,8 @@ for name, data in results.items():
         print(f"{name:<25}: Did not converge in 30 iterations")
 ```
 
+![Output of Lab 1.3: SGD with Momentum](images/lab1_3_momentum_comparison.png)
+
 ### The Physics of Momentum
 
 With momentum β, the update rule becomes:
@@ -436,7 +442,7 @@ Where v_t is the **velocity** (accumulated gradient).
 
 ---
 
-## Lab 1.4: Complex Terrain—Shifted Parabola
+## Lab 1.4: Complex Terrain (Shifted Parabola)
 
 **Objective:** Navigate a potential well whose minimum is NOT at the origin.
 
@@ -512,7 +518,9 @@ print(f"Final Position: {positions[-1]:.4f} m")
 print(f"Error: {abs(positions[-1] - target_minimum):.6f} m")
 ```
 
-**Key Insight:** The algorithm doesn't need to "know" where the minimum is. It only needs local gradient information. This is why gradient descent scales to billions of parameters—we never need the global view.
+![Output of Lab 1.4: Shifted Potential Energy Landscape](images/lab1_4_shifted_parabola.png)
+
+**Key Insight:** The algorithm doesn't need to "know" where the minimum is. It only needs local gradient information. This is why gradient descent scales to billions of parameters: we never need the global view.
 
 ---
 
@@ -522,7 +530,7 @@ Let's connect this to actual machine learning. We'll train a trivial linear mode
 
 ### The Experiment
 
-```
+```python
 """
 Lab 1.5: Training a Linear Model
 Using gradient descent to learn y = 2x + 3
@@ -624,6 +632,8 @@ plt.tight_layout()
 plt.savefig('lab1_5_linear_regression.png', dpi=300, bbox_inches='tight')
 plt.show()
 ```
+
+![Output of Lab 1.5: Training a Linear Model](images/lab1_5_linear_regression.png)
 
 **Why This Matters:** This is the foundation of ALL supervised learning. Whether you're training GPT-4 or a simple spam classifier, the core mechanism is identical: define a loss, compute gradients, update parameters.
 
@@ -739,17 +749,18 @@ In this chapter, you've learned:
 
 5. **The Algorithm is Local:** Gradient descent only needs local information (the slope), not global knowledge of the landscape.
 
-**REMEMBER:** This chapter established the foundation. Every optimization algorithm in AI—from Adam to LBFGS—is a variation on this basic principle: calculate gradients, update parameters, repeat.
+**REMEMBER:** This chapter established the foundation. Every optimization algorithm in AI, from Adam to LBFGS, is a variation on this basic principle: calculate gradients, update parameters, repeat.
 
 ---
 
 ## Looking Ahead
 
-We've mastered 1D gradient descent. But real neural networks live in spaces with billions of dimensions. In Chapter 2, we'll build the fundamental unit of computation—the **Perceptron**—and see how multiple neurons combine to solve problems that no single neuron can solve alone.
+We've mastered 1D gradient descent. But real neural networks live in spaces with billions of dimensions. In Chapter 2, we'll build the fundamental unit of computation, the **Perceptron**, and see how multiple neurons combine to solve problems that no single neuron can solve alone.
 
-We'll discover that intelligence emerges not from the complexity of individual units, but from their connections—just like in the human brain.
+We'll discover that intelligence emerges not from the complexity of individual units, but from their connections, just like in the human brain.
 
 The journey into deep learning begins now.
 
+---
 
-
+[Previous: Part I](02-part-1-kinematics.md) | [Contents](SUMMARY.md) | [Next: Chapter 2](04-chapter-2.md)

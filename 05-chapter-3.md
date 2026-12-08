@@ -13,7 +13,7 @@
 
 ## From Hills to Hypersurfaces
 
-In Chapter 1, we rolled a ball down a simple U-shaped valley. That was easy physics—you could solve it with high school calculus. One parameter, one dimension, one valley.
+In Chapter 1, we rolled a ball down a simple U-shaped valley. That was easy physics; you could solve it with high school calculus. One parameter, one dimension, one valley.
 
 But a modern Neural Network, like the one powering GPT-4 doesn't have just one parameter (x). It has **175 billion parameters**. Imagine a landscape not with North and East, but with 175 billion cardinal directions.
 
@@ -25,7 +25,7 @@ In high dimensions:
 - **Volume concentrates in corners:** Most of the space is far from the origin
 - **Distances become meaningless:** All points are roughly equidistant
 - **Local minima multiply:** More dimensions = more places to get stuck
-- **BUT: Saddle points dominate:** Most "stuck" points aren't actually minima—they're saddles with escape routes
+- **BUT: Saddle points dominate:** Most "stuck" points aren't actually minima; they're saddles with escape routes
 
 The surprising result: High-dimensional optimization is often EASIER than low-dimensional optimization because true local minima are rare. Most obstacles are saddle points that momentum can escape.
 
@@ -43,7 +43,7 @@ Which way should you walk?
 
 For a scalar function ℒ(θ) where θ = [θ₁, θ₂, ..., θₙ], the gradient is:
 
-```
+```text
 ∇ℒ = [ ∂ℒ/∂θ₁ ]
      [ ∂ℒ/∂θ₂ ]
      [   ⋮    ]
@@ -54,7 +54,7 @@ Each component ∂ℒ/∂θᵢ tells you: *"If I increase θᵢ by a tiny amount
 
 ### Geometric Interpretation
 
-The gradient vector ∇ℒ points in the direction of **steepest ascent**—the direction that increases loss the fastest.
+The gradient vector ∇ℒ points in the direction of **steepest ascent**: the direction that increases loss the fastest.
 
 To minimize loss, we walk in the opposite direction:
 
@@ -208,6 +208,8 @@ plt.savefig('lab3_1_2d_gradient_descent.png', dpi=300, bbox_inches='tight')
 plt.show()
 ```
 
+![Output of Lab 3.1: 2D Gradient Descent](images/lab3_1_2d_gradient_descent.png)
+
 **Key Observations:**
 
 1. **Spiral Path:** The trajectory spirals inward toward (0, 0)
@@ -217,9 +219,9 @@ plt.show()
 
 ---
 
-## Lab 3.2: Challenging Terrain—The Rosenbrock Function
+## Lab 3.2: Challenging Terrain (The Rosenbrock Function)
 
-Not all landscapes are simple bowls. Let's try the famous **Rosenbrock function**, also known as "Rosenbrock's Valley"—a classic optimization challenge.
+Not all landscapes are simple bowls. Let's try the famous **Rosenbrock function**, also known as "Rosenbrock's Valley", a classic optimization challenge.
 
 **ℒ(x, y) = (1-x)² + 100(y - x²)²**
 
@@ -353,10 +355,12 @@ plt.savefig('lab3_2_rosenbrock_challenge.png', dpi=300, bbox_inches='tight')
 plt.show()
 ```
 
+![Output of Lab 3.2: The Rosenbrock Challenge](images/lab3_2_rosenbrock_challenge.png)
+
 **Analysis:**
 
 - **Vanilla SGD:** Gets stuck or makes very slow progress in the narrow valley
-- **SGD + Momentum:** Much better—momentum carries it through the valley
+- **SGD + Momentum:** Much better: momentum carries it through the valley
 - **Adam:** Often the fastest, adapting learning rates per parameter
 
 **Why This Matters:** Real neural network loss landscapes are vastly more complex than Rosenbrock. Understanding how optimizers handle challenging terrain is critical for training deep networks.
@@ -365,7 +369,7 @@ plt.show()
 
 ## Backpropagation: The Chain Rule of Forces
 
-How do we calculate gradients for a massive network with billions of parameters? We use **Backpropagation**—automatic differentiation using the chain rule.
+How do we calculate gradients for a massive network with billions of parameters? We use **Backpropagation**: automatic differentiation using the chain rule.
 
 ### The Mechanical Analogy
 
@@ -495,6 +499,8 @@ plt.show()
 
 print("=" * 70)
 ```
+
+![Output of Lab 3.3: Understanding Autograd and the Computational Graph](images/lab3_3_computational_graph.png)
 
 **Key Insight:** PyTorch remembers every operation. When you call `.backward()`, it traverses this graph in reverse, applying the chain rule automatically.
 
@@ -669,6 +675,8 @@ for name, data in results.items():
           f"Position = ({data['x'][-1]:.3f}, {data['y'][-1]:.3f})")
 ```
 
+![Output of Lab 3.4: Optimizer Comparison](images/lab3_4_optimizer_comparison.png)
+
 **Typical Observations:**
 - **Adam:** Usually finds the best minimum fastest
 - **SGD+Momentum:** More stable than vanilla SGD
@@ -786,6 +794,10 @@ for name, model in [('Sigmoid', model_sigmoid), ('ReLU', model_relu)]:
     print(f"  Ratio: {grad_magnitudes[-1] / (grad_magnitudes[0] + 1e-10):.2e}×")
 ```
 
+![Output of Lab 3.5: Vanishing Gradient Demonstration (Sigmoid network)](images/lab3_5_gradient_flow_sigmoid.png)
+
+![Output of Lab 3.5: Vanishing Gradient Demonstration (ReLU network)](images/lab3_5_gradient_flow_relu.png)
+
 **Expected Result:**
 - **Sigmoid:** Gradients in layer 1 are ~10⁻⁶ smaller than layer 10
 - **ReLU:** Gradients remain roughly similar across all layers
@@ -837,3 +849,6 @@ In **Part II**, we'll assemble these components into powerful structures: Multi-
 
 The atoms are bonding. The molecules are forming. Intelligence is emerging.
 
+---
+
+[Previous: Chapter 2](04-chapter-2.md) | [Contents](SUMMARY.md) | [Next: Part II](06-part-2-thermodynamics.md)
