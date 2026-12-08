@@ -19,7 +19,7 @@ We have covered a lot of ground, from the single atom of a Perceptron to the swa
 4. **The Vanishing Gradient Limit:** Signal decays over distance (depth) and time. If your network is too deep without highways (ResNets) or attention mechanisms, the bottom layers will never learn.
 5. **The Curse of Dimensionality:** As you add features (dimensions), the volume of the space increases exponentially. Your data becomes sparse, like stars in a void. You always need more data than you have dimensions.
 6. **The Butterfly Effect of Prompts:** In high-dimensional latent space, "Explain" and "Describe" act as vastly different initial vectors. Small semantic changes lead to macroscopic output differences.
-7. **The Free Lunch Theorem:** There is no single algorithm that works best for every problem. A Transformer is great for text but terrible for tabular spreadsheet data (where XGBoost reigns supreme).
+7. **The No Free Lunch Theorem:** There is no single algorithm that works best for every problem. A Transformer is great for text but terrible for tabular spreadsheet data (where XGBoost reigns supreme).
 8. **The Law of Friction (Latency):** Intelligence takes time. Chain of Thought ("Let's think step by step") increases accuracy but adds linear friction to the user experience. You must trade speed for smarts.
 9. **The Scaling Law:** Performance scales as a power law with Compute, Data Size, and Parameter Count. Bigger is usually better, but with diminishing returns.
 10. **The Alignment Problem:** An AI optimizes the metric you gave it, not the one you meant. If you reward a cleaning robot for "no dust," it might sweep the dust under the rug.
@@ -67,8 +67,8 @@ What is the one thing you can do right now?
 **Your Next Step:**
 
 1. Open a new Python file (or a Colab notebook).
-2. Copy the "News Intelligent Analyst" code from Chapter 14.
-3. Get a free OpenAI API key.
+2. Copy the "Intelligent News Analyst" code from Chapter 14.
+3. Get an OpenAI API key (pay as you go) and a free News API key from newsapi.org.
 4. Run it.
 
 Watch the machine come to life. Watch the electrons flow. Watch the Intelligence emerge from the inert code.

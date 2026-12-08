@@ -7,7 +7,7 @@
 - Reward Functions as Potential Fields
 - The Bellman Equation: Conservation of Value
 - Exploration vs. Exploitation: Thermodynamics of Choice
-- Lab: Building an Agent that learns to walk
+- Lab: Building an Agent that learns to find the cheese
 
 ---
 
@@ -180,7 +180,7 @@ for episode in range(1000):
         state = next_state
         
     # Decay Entropy (Cooling Schedule)
-    if epsilon > 0.1:
+    if epsilon > 0.01:
         epsilon -= 0.001
 
 print("Training Complete.")
@@ -219,9 +219,9 @@ We replace the Q-Table with a Neural Network.
 
 - **Input:** The game screen (Pixels).
 - **Output:** The Q-values for each action (Joystick move).
-- **Loss Function:** The difference between the predicted Q-value and the actual reward received.
+- **Loss Function:** The difference between the predicted Q-value and the Bellman target (the reward received plus the discounted value of the next state).
 
-This is how AlphaGo learned to beat the world champion. It approximated the "landscape" of the game of Go using a Deep Neural Network.
+This is how DeepMind's DQN learned to play Atari games at a human level, straight from the pixels. AlphaGo pushed the same idea further to beat the world champion: it approximated the "landscape" of the game of Go using Deep Neural Networks, combined with a tree search.
 
 **WARNING: The Stability Problem.**
 

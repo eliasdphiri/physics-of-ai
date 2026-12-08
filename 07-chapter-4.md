@@ -179,9 +179,9 @@ In physics terms, Overfitting is High Entropy. The model has memorized the rando
 
 1. **Modify the Architecture:** Change the hidden layer size from 4 to 2. Does it still solve XOR? (Hint: 2 is the theoretical minimum). What happens if you reduce it to 1?
 
-2. **Change the Activation:** Swap `self.activation = nn.Sigmoid()` inside the `__init__` method to `self.activation = nn.ReLU()`. Rerun the training. Does it learn faster or slower?
+2. **Change the Activation:** Add a second activation inside the `__init__` method, `self.hidden_activation = nn.ReLU()`, and use it after `layer1` in `forward`. Keep the Sigmoid on the output, because `nn.BCELoss` only accepts values between 0 and 1. Rerun the training. Does it learn faster or slower?
 
-3. **Regression:** Try to train this network to approximate $y = \sin(x)$ instead of XOR. (You will need to change the Output activation from Sigmoid to Identity/None, because Sine values aren't probabilities).
+3. **Regression:** Try to train this network to approximate $y = \sin(x)$ instead of XOR. (You will need to change the Output activation from Sigmoid to Identity/None, because Sine values aren't probabilities. You will also need a single input, `nn.Linear(1, 4)`, new training data, and `nn.MSELoss()` in place of `nn.BCELoss()`).
 
 ---
 

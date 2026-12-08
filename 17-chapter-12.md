@@ -74,12 +74,12 @@ class Agent:
     def __init__(self, name, role, temperature=0.7):
         self.name = name
         self.role = role
-        self.temp = temperature
+        self.temp = temperature # In a real system, this is passed to the model
     
     def process(self, input_data):
         # In reality, this sends a prompt to OpenAI/Anthropic
         # Here, we simulate the 'work' with print statements and delays
-        print(f"\n[{self.role.upper()}] receiving input...")
+        print(f"\n[{self.role.upper()}: {self.name}] receiving input...")
         time.sleep(1) # Simulating compute time
         return self.hallucinate_response(input_data)
 

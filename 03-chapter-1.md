@@ -557,7 +557,7 @@ losses = []
 w_history = []
 b_history = []
 
-for epoch in range(100):
+for epoch in range(1000):
     optimizer.zero_grad()
     
     # Forward pass: prediction
@@ -578,7 +578,7 @@ for epoch in range(100):
     # Update parameters
     optimizer.step()
     
-    if (epoch + 1) % 20 == 0:
+    if (epoch + 1) % 200 == 0:
         print(f"Epoch {epoch+1}: Loss = {loss.item():.4f}, w = {w.item():.4f}, b = {b.item():.4f}")
 
 # Final parameters
@@ -602,7 +602,6 @@ y_true_line_np = (2 * X + 3).numpy()
 axes[0].scatter(X_np, y_true_np, alpha=0.6, label='Training Data')
 axes[0].plot(X_np, y_pred_np, 'r-', linewidth=2, label=f'Fitted: y={w.item():.2f}x+{b.item():.2f}')
 axes[0].plot(X_np, y_true_line_np, 'g--', linewidth=2, label='True: y=2x+3')
-# --- FIX END ---
 
 axes[0].set_xlabel('X', fontsize=11)
 axes[0].set_ylabel('y', fontsize=11)

@@ -4,7 +4,7 @@
 - The Difference between Scripting and Orchestration
 - Glue Code: Python as the Universal Solvent
 - Visual Circuit Design: Zapier and Make (formerly Integromat)
-- Lab: Building a "News Intelligent Analyst" Pipeline
+- Lab: Building an "Intelligent News Analyst" Pipeline
 
 ---
 
@@ -47,7 +47,7 @@ A pipeline is not just a straight pipe. It needs valves.
 We will build a pipeline that:
 
 - **Extracts:** Fetches the top news headlines about "AI" using a News API.
-- **Transforms:** Uses GPT-4 to summarize them into a "sassy" 3-bullet briefing.
+- **Transforms:** Uses GPT-4 to summarize them into a "cynical" 3-bullet briefing.
 - **Loads:** Saves this briefing to a text file (or imagine sending it to Slack).
 
 We will use Python as our orchestration layer. This is pure "Glue Code."
@@ -60,8 +60,9 @@ import os
 from datetime import datetime
 
 # --- Configuration (The Control Panel) ---
-NEWS_API_KEY = "your_news_api_key" # Get from newsapi.org
-OPENAI_API_KEY = "your_openai_key"
+# Keys are read from environment variables so they never end up in your code.
+NEWS_API_KEY = os.environ.get("NEWS_API_KEY", "your_news_api_key") # Get from newsapi.org
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "your_openai_key")
 
 # 1. The Source (Extraction Pump)
 def fetch_news(topic):
@@ -94,13 +95,18 @@ def summarize_with_ai(raw_news):
         ]
     }
     
-    response = requests.post(url, json=payload, headers=headers)
-    return response.json()['choices'][0]['message']['content']
+    try:
+        response = requests.post(url, json=payload, headers=headers)
+        response.raise_for_status()
+        return response.json()['choices'][0]['message']['content']
+    except Exception as e:
+        print(f"Error calling the AI: {e}")
+        return None
 
 # 3. The Sink (The Output)
 def save_briefing(briefing):
     filename = f"briefing_{datetime.now().strftime('%Y-%m-%d')}.txt"
-    with open(filename, "w") as f:
+    with open(filename, "w", encoding="utf-8") as f:
         f.write(briefing)
     print(f"Pipeline complete. Data saved to {filename}")
 
@@ -116,6 +122,9 @@ def run_pipeline():
         # Step 2: Apply Intelligence
         print("Analyzing with AI...")
         analysis = summarize_with_ai(raw_data)
+        if not analysis:
+            print("Pipeline aborted: The AI Reactor failed.")
+            return
         
         # Step 3: Store Result
         print("Saving Output...")
@@ -126,8 +135,9 @@ def run_pipeline():
     else:
         print("Pipeline aborted: No input matter.")
 
-# Execute
-# run_pipeline() 
+# Execute (set your two API keys first)
+if __name__ == "__main__":
+    run_pipeline()
 ```
 
 **Analyzing the Flow:** Notice the structure? It is purely Modular. You can unplug the `fetch_news` function and plug in a `fetch_emails` function, and the rest of the pipeline (The AI Summary) still works. This is the hallmark of good engineering.
@@ -145,7 +155,7 @@ You must implement Error Handling (Try/Except). If the News API returns a 500 Er
 - Retry (exponential backoff).
 - Alert (send you an email saying "Pipeline Broken").
 
-**TIP:** Idempotency. This is a fancy physics word meaning "doing the same thing twice yields the same result." If your pipeline crashes halfway through, can you safely run it again?
+**TIP:** Idempotency. This is a fancy math word meaning "doing the same thing twice yields the same result." If your pipeline crashes halfway through, can you safely run it again?
 
 - **Safe:** Reading news.
 - **Unsafe:** Sending a payment. (You don't want to pay twice). Always design your write-actions to check "Did I already do this?" before acting.
@@ -162,6 +172,12 @@ If the Python above looks scary, tools like Make (Integromat) visualize this as 
 - **Bubble 3 (Slack):** Send Message = Result from Bubble 2.
 
 This is "Visual Programming." It is exactly the same physics, just a different interface.
+
+---
+
+## Coming Up Next
+
+We have wired the brain into the world. In Chapter 15, the final chapter, we compress everything in this book into three lists of ten.
 
 ---
 

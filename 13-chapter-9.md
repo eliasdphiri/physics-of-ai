@@ -12,7 +12,7 @@ In Physics, chaos theory teaches us about the Butterfly Effect: a small change i
 
 Large Language Models are chaotic systems. A single word change in your prompt ("Describe" vs. "Explain") shifts the starting point of the generation in high-dimensional space. This shift propagates through the layers, completely altering the probability distribution of the output.
 
-Prompt Engineering is simply the art of tuning these initial conditions ($t=0$) to ensure the system evolves into a stable, useful state at $t=end$.
+Prompt Engineering is simply the art of tuning these initial conditions ($t=0$) to ensure the system evolves into a stable, useful state at $t=\text{end}$.
 
 ---
 
@@ -141,12 +141,12 @@ class PhysicsPrompt:
 # Configuration
 converter = PhysicsPrompt(
     role="a Unit Converter",
-    constraints="You convert non-SI units to SI units. Output only the value and unit."
+    constraints="You convert non-SI units to SI units. End with only the value and unit on the final line."
 )
 
 # Add Training Data (In-Context Learning)
 converter.add_few_shot_example("100 feet", "30.48 meters")
-converter.add_few_shot_example("100 Fahrenheit", "310.92 Kelvin")
+converter.add_few_shot_example("100 Fahrenheit", "310.93 Kelvin")
 
 # Generate the Prompt
 final_prompt = converter.compile("50 miles per hour")
@@ -160,13 +160,13 @@ print(final_prompt)
 This script doesn't call an AI, but it outputs the exact string you would send to one.
 
 ```plaintext
-SYSTEM: You are a Unit Converter. You convert non-SI units to SI units. Output only the value and unit.
+SYSTEM: You are a Unit Converter. You convert non-SI units to SI units. End with only the value and unit on the final line.
 
 Examples:
 Input: 100 feet
 Output: 30.48 meters
 Input: 100 Fahrenheit
-Output: 310.92 Kelvin
+Output: 310.93 Kelvin
 
 Input: 50 miles per hour
 Let's think step by step to ensure the correct physics.

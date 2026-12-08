@@ -34,8 +34,8 @@ The fundamental law of Agentic AI is the ReAct pattern (Reason + Act).
 It transforms the linear flow of a Chatbot into a circular Feedback Loop.
 
 1. **Thought:** The Agent analyzes the user's request. ("User wants the weather in Tokyo. I should check if I have a weather tool.")
-2. **Action:** The Agent selects a tool and generates the inputs. (weather_tool(city="Tokyo"))
-3. **Observation:** The Agent stops and waits. The code runs. The output ("15°C, Rainy") is fed back into the Agent.
+2. **Action:** The Agent selects a tool and generates the inputs. (get_weather('Tokyo'))
+3. **Observation:** The Agent stops and waits. The code runs. The output ("15°C and Rainy") is fed back into the Agent.
 4. **Synthesis:** The Agent reads the observation and generates the final answer. ("It is currently raining in Tokyo.")
 
 This loop allows the Agent to correct its own errors. If the tool fails ("Error: City not found"), the Agent sees that observation and thinks: "Oops, maybe I spelled it Tokoyo. Let me try again."
@@ -80,9 +80,11 @@ def get_weather(location):
         return "Unknown location"
 
 def calculator(expression):
+    # WARNING: eval() runs any Python it is given. It is fine for this demo,
+    # but never use it on input you do not control. Use a math parser instead.
     try:
         return str(eval(expression))
-    except:
+    except Exception:
         return "Error in calculation"
 
 # Registry of available physics tools
@@ -112,7 +114,7 @@ class Agent:
         self.memory.append(f"User: {user_query}")
         print(f"User: {user_query}")
         
-        # Limit the loop to prevent infinite recursion (The Halting Problem)
+        # Limit the loop so the Agent cannot run forever (The Halting Problem)
         for step in range(5):
             # Construct the current state of the universe
             context = "\n".join(self.memory)
@@ -147,7 +149,8 @@ class Agent:
 
 # Run the Experiment
 bot = Agent(simulated_llm, tools)
-bot.run("What is the weather in Tokyo?")
+answer = bot.run("What is the weather in Tokyo?")
+print(f"\nReturned to the user: {answer}")
 ```
 
 **Analyzing the Trace:**

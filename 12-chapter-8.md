@@ -138,8 +138,8 @@ for _ in range(10):
 
 - **Temp 0.1 (Solid):** The bar for "mat" will be near 1.0 (100%). The others are near zero. The model is rigid.
 - **Temp 1.0 (Liquid):** "mat" is still highest (~80%), but "couch" and "floor" have a fighting chance. This is the standard setting for GPT-4.
-- **Temp 2.0 (Gas):** The bars flatten out. "mat" drops to maybe 40%. "Moon" might jump up to 10%. The model is getting "creative."
-- **Temp 10.0 (Plasma):** All words have almost equal probability. The model is just guessing randomly. "Toaster" is just as likely as "mat." This is pure noise.
+- **Temp 2.0 (Gas):** The bars flatten out. "mat" drops to about 57%. "Couch" and "floor" rise, and "moon" climbs from almost nothing to about 1%. The model is getting "creative."
+- **Temp 10.0 (Plasma):** The bars are close to level. "mat" falls to about 26%, and even "toaster" reaches about 6%. The model is close to guessing randomly. This is nearly pure noise.
 
 ---
 
@@ -180,13 +180,13 @@ RAG (Retrieval-Augmented Generation) is the hack we use to fix this. We store me
 
 ---
 
-## Part III Conclusion
+## Coming Up Next
 
 We have covered the creation of Images (Diffusion) and Text (LLMs). We understand the thermodynamics of creativity.
 
 But these models are passive. They only speak when spoken to. They do not do anything.
 
-In Part IV, we will give them agency. We will turn them into Agents that can use tools, browse the web, and pursue goals.
+First, in Chapter 9, we will learn to steer them with prompts. Then, in Part IV, we will give them agency. We will turn them into Agents that can use tools, browse the web, and pursue goals.
 
 ---
 

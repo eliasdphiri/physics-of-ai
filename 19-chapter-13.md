@@ -7,7 +7,7 @@
 - APIs: The Connectors (Pins and Voltages)
 - JSON: The Electrons of Modern Data
 - Webhooks: The Interrupt Signals
-- Lab: Making a GET Request manually
+- Lab: Making a POST Request manually
 
 ---
 

@@ -49,7 +49,7 @@ The "flashlight" is called a Kernel or Filter. It is a small matrix (usually $3 
 **THEORY LAB:** Think of the Kernel as an Interference Pattern. If the image patch matches the pattern on the Kernel, the signal amplifies (Constructive Interference). If they don't match, the signal cancels out.
 
 - A "Vertical Edge" kernel will light up only when it passes over a vertical line.
-- A "Eye Detector" kernel will light up only when it passes over an eye.
+- An "Eye Detector" kernel will light up only when it passes over an eye.
 
 ---
 
@@ -129,7 +129,7 @@ output = model(dummy_image)
 
 print(f"Input Shape: {dummy_image.shape}")
 print(f"Output Shape: {output.shape}") 
-# Output should be [1, 10] -> Probabilities for 10 classes
+# Output should be [1, 10] -> Raw scores (logits) for 10 classes
 ```
 
 **Analyzing the Optical Path:**

@@ -72,12 +72,11 @@ We will write a script that takes an image and slowly destroys it using a linear
 
 ```python
 import torch
-import torch.nn.functional as F
 import matplotlib.pyplot as plt
 
 # 1. Define the Physics Constants (The Schedule)
-# T is the total number of time steps (e.g., 200 steps of destruction)
-T = 200
+# T is the total number of time steps (e.g., 1000 steps of destruction)
+T = 1000
 
 # Beta is our temperature schedule. We ramp it up linearly.
 # This means we add a little noise at first, then more and more.
@@ -116,7 +115,7 @@ x_0[:, :, 20:44, 20:44] = 1.0
 
 # Visualize the destruction
 fig, axs = plt.subplots(1, 5, figsize=(15, 3))
-steps = [0, 50, 100, 150, 199]
+steps = [0, 100, 250, 500, 999]
 
 for i, step in enumerate(steps):
     t_tensor = torch.tensor([step])
@@ -134,13 +133,13 @@ plt.show()
 
 **Analyzing the Decay:**
 
-When you run this, you will see the crisp white square slowly get consumed by gray static.
+When you run this, you will see the crisp white square slowly get consumed by static.
 
 - **At $t=0$:** Perfect square.
-- **At $t=100$:** A ghostly shape in the mist.
-- **At $t=199$:** Pure Gaussian noise.
+- **At $t=500$:** A ghostly shape in the mist.
+- **At $t=999$:** Pure Gaussian noise.
 
-The AI's job is to look at the image at $t=199$ and guess what it looked like at $t=198$.
+The AI's job is to look at the image at $t=999$ and guess what it looked like at $t=998$.
 
 ---
 

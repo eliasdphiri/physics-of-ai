@@ -110,7 +110,9 @@ inputs = torch.tensor([
 ])
 
 # 2. Define Linear Layers for Q, K, V
-# In a real model, these are learned weights. Here we fix them for clarity.
+# In a real model, these are learned weights. Here they start out random.
+# The seed fixes them so every run prints the same numbers.
+torch.manual_seed(42)
 d_model = 4
 query_layer = torch.nn.Linear(d_model, d_model, bias=False)
 key_layer   = torch.nn.Linear(d_model, d_model, bias=False)
@@ -153,7 +155,9 @@ print(context)
 
 The `attention_weights` matrix is the most important part.
 
-If Row 1, Col 2 is high ($0.9$), it means Word 1 ("The") is paying 90% of its attention to Word 2 ("Cat"). It has realized that "The" is modifying "Cat."
+If Row 1, Col 2 were high ($0.9$), it would mean Word 1 ("The") is paying 90% of its attention to Word 2 ("Cat"). It would have realized that "The" is modifying "Cat."
+
+Our layers are untrained, so the numbers you see will sit close to an even split. Training is what sharpens them.
 
 This mechanism allows the model to dynamically route information between words.
 
@@ -169,7 +173,7 @@ To fix this, we inject a "Positional Encoding" signal (sine waves of different f
 
 ## The Rise of LLMs
 
-By stacking these Attention blocks 96 layers high and training them on the entire internet, we get GPT-4. But fundamentally, it is just this simple mechanism: calculating the gravitational pull between words to predict the next token.
+By stacking these Attention blocks 96 layers high and training them on the entire internet, we get GPT-3. But fundamentally, it is just this simple mechanism: calculating the gravitational pull between words to predict the next token.
 
 This concludes Part II. We have built the brain (MLP), the eyes (CNN), and the language center (Transformer).
 
