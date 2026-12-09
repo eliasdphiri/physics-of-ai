@@ -71,6 +71,7 @@ Elias Dan Phiri is a physicist turned technology leader who builds AI and cloud 
 
 * Website: [eliasdanphiri-site.web.app](https://eliasdanphiri-site.web.app)
 * LinkedIn: [linkedin.com/in/eliasdanphiri](https://www.linkedin.com/in/eliasdanphiri)
+* Companion book: [The Physics Approach to Cloud Architecture](https://github.com/eliasdphiri/physics-of-cloud)
 
 ## License
 
